@@ -435,21 +435,40 @@ nav {
 .problem-bridge strong { color: var(--ink); }
 
 /* ── HOW IT WORKS ── */
-.steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 48px; margin-top: 72px; }
+.steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; margin-top: 72px; }
 @media(max-width:700px){ .steps{ grid-template-columns:1fr; } }
+.step {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-xl); overflow: hidden;
+}
+.step-img {
+  width: 100%; aspect-ratio: 4/3; overflow: hidden;
+  background: var(--bg-2); position: relative;
+}
+.step-img img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.4s ease;
+}
+.step:hover .step-img img { transform: scale(1.03); }
+.step-img-fallback {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-2);
+}
+.step-body { padding: 28px 26px 30px; }
 .step-num-badge {
-  width: 44px; height: 44px; border-radius: 50%;
+  width: 40px; height: 40px; border-radius: 50%;
   background: var(--green-soft); border: 1px solid var(--green-mid);
   display: flex; align-items: center; justify-content: center;
-  font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--green);
-  margin-bottom: 22px;
+  font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--green);
+  margin-bottom: 18px;
 }
-.step h4 { font-size: 21px; margin-bottom: 10px; }
+.step h4 { font-size: 20px; margin-bottom: 10px; }
 .step p { font-size: 14px; color: var(--ink-70); line-height: 1.7; }
 
 /* Prototype placeholder */
 .prototype-wrap {
-  margin-top: 80px;
+  margin-top: 48px;
   display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch;
 }
 @media(max-width:700px){ .prototype-wrap{ grid-template-columns:1fr; } }
@@ -1069,19 +1088,58 @@ footer {
     <h2 class="tc rv d1" style="font-size:clamp(28px,3.8vw,46px)">From invisible to identified <em>in 48 hours.</em></h2>
     <div class="steps">
       <div class="step rv d1">
-        <div class="step-num-badge">1</div>
-        <h4>Monitor</h4>
-        <p>Hoom continuously measures PM2.5, PM10, VOCs, CO&sub2;, CO, temperature, and humidity in real-time via Wi-Fi. The passive air sampler starts collecting immediately via a swappable cartridge.</p>
+        <div class="step-img">
+          <img
+            src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=640&h=480&fit=crop&q=80"
+            alt="Hoom One device monitoring air quality continuously"
+            loading="lazy"
+            onerror="this.style.display='none';this.parentElement.querySelector('.step-img-fallback').style.display='flex';"
+          >
+          <div class="step-img-fallback" style="display:none">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--ink-40)" stroke-width="1.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="step-num-badge">1</div>
+          <h4>Monitor</h4>
+          <p>Hoom continuously measures PM2.5, PM10, VOCs, CO&sub2;, CO, temperature, and humidity in real-time via Wi-Fi. The passive air sampler starts collecting immediately via a swappable cartridge.</p>
+        </div>
       </div>
       <div class="step rv d2">
-        <div class="step-num-badge">2</div>
-        <h4>Sample</h4>
-        <p>Over 7–30 days Hoom captures a comprehensive air sample. When ready, remove the cartridge and drop it in the prepaid mailer — straight to our CLIA-certified laboratory partner.</p>
+        <div class="step-img">
+          <img
+            src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=640&h=480&fit=crop&q=80"
+            alt="Hoom cartridge being prepared for mailing to the lab"
+            loading="lazy"
+            onerror="this.style.display='none';this.parentElement.querySelector('.step-img-fallback').style.display='flex';"
+          >
+          <div class="step-img-fallback" style="display:none">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--ink-40)" stroke-width="1.2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="step-num-badge">2</div>
+          <h4>Sample</h4>
+          <p>Over 7–30 days Hoom captures a comprehensive air sample. When ready, remove the cartridge and drop it in the prepaid mailer — straight to our CLIA-certified laboratory partner.</p>
+        </div>
       </div>
       <div class="step rv d3">
-        <div class="step-num-badge">3</div>
-        <h4>Analyze</h4>
-        <p>Our lab uses qPCR and microscopy — the gold standard in pharmaceutical and hospital settings — to identify exactly what was in your air, down to the species. Results in the Hoom app in 48 hours.</p>
+        <div class="step-img">
+          <img
+            src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=640&h=480&fit=crop&q=80"
+            alt="CLIA-certified lab analyzing air sample via qPCR"
+            loading="lazy"
+            onerror="this.style.display='none';this.parentElement.querySelector('.step-img-fallback').style.display='flex';"
+          >
+          <div class="step-img-fallback" style="display:none">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--ink-40)" stroke-width="1.2"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+          </div>
+        </div>
+        <div class="step-body">
+          <div class="step-num-badge">3</div>
+          <h4>Analyze</h4>
+          <p>Our lab uses qPCR and microscopy — the gold standard in pharmaceutical and hospital settings — to identify exactly what was in your air, down to the species. Results in the Hoom app in 48 hours.</p>
+        </div>
       </div>
     </div>
 
