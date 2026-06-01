@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hoom One — GTM Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #0c1219; --ink-70: rgba(12,18,25,0.70); --ink-40: rgba(12,18,25,0.40);
+  --bg: #f9f8f5; --bg-2: #f2f0ea; --surface: #ffffff;
+  --dark: #0c1219; --dark-2: #141c27;
+  --green: #2d7a4f; --green-soft: rgba(45,122,79,0.08); --green-mid: rgba(45,122,79,0.20);
+  --amber: #b87a20; --amber-soft: rgba(184,122,32,0.10);
+  --border: rgba(12,18,25,0.09); --r: 10px; --r-lg: 18px;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+h1,h2,h3 { font-family: 'DM Serif Display', Georgia, serif; line-height: 1.12; font-weight: 400; letter-spacing: -0.02em; }
+
+/* NAV */
+nav { position: sticky; top: 0; z-index: 100; background: rgba(12,18,25,0.97); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+.nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; height: 54px; gap: 24px; }
+.nav-logo { font-family: 'DM Serif Display', serif; font-size: 19px; color: #fff; text-decoration: none; flex-shrink: 0; }
+.nav-logo span { color: #6ee0a0; }
+.nav-links { display: flex; gap: 4px; }
+.nav-links a { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.40); text-decoration: none; padding: 5px 9px; border-radius: 6px; transition: color .2s, background .2s; white-space: nowrap; }
+.nav-links a:hover { color: #fff; background: rgba(255,255,255,0.06); }
+@media(max-width:780px){ .nav-links{ display:none; } }
+
+/* COVER */
+.cover { background: var(--dark); padding: 88px 40px 72px; text-align: center; }
+.cover-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(45,122,79,0.20); border: 1px solid rgba(45,122,79,0.38); border-radius: 99px; padding: 5px 16px; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #6ee0a0; margin-bottom: 28px; }
+.cover h1 { font-size: clamp(36px, 5.5vw, 64px); color: #fff; margin-bottom: 16px; }
+.cover-sub { font-size: 17px; color: rgba(255,255,255,0.50); max-width: 500px; margin: 0 auto 44px; line-height: 1.7; }
+.cover-meta { display: flex; justify-content: center; gap: 44px; flex-wrap: wrap; }
+.cm-label { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.25); display: block; margin-bottom: 3px; }
+.cm-val { font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.70); }
+
+/* TOC */
+.toc { background: var(--surface); border-bottom: 1px solid var(--border); padding: 40px; }
+.toc-inner { max-width: 1100px; margin: 0 auto; }
+.toc-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; margin-top: 20px; }
+@media(max-width:720px){ .toc-grid{ grid-template-columns:repeat(2,1fr); } }
+.toc-item { display: flex; align-items: flex-start; gap: 9px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--r); padding: 12px 14px; text-decoration: none; transition: border-color .2s, background .2s; }
+.toc-item:hover { border-color: var(--green); background: var(--green-soft); }
+.toc-num { font-family: 'DM Serif Display', serif; font-size: 16px; color: var(--green); flex-shrink: 0; line-height: 1.1; }
+.toc-text { font-size: 11px; font-weight: 600; color: var(--ink-70); line-height: 1.4; }
+
+/* MAIN */
+.main { max-width: 1100px; margin: 0 auto; padding: 0 40px 100px; }
+
+/* SLIDE */
+.slide { padding-top: 72px; border-top: 1px solid var(--border); margin-top: 72px; }
+.slide:first-child { border-top: none; margin-top: 48px; }
+.slide-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+.slide-num { font-size: 9px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--green); display: block; margin-bottom: 6px; }
+.slide h2 { font-size: clamp(24px, 3vw, 34px); }
+.slide-tag { font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; background: var(--green-soft); color: var(--green); border-radius: 99px; padding: 4px 11px; white-space: nowrap; flex-shrink: 0; margin-top: 8px; }
+
+/* CONTENT */
+.lead { font-size: 16px; color: var(--ink-70); line-height: 1.75; margin-bottom: 28px; max-width: 720px; }
+.body { font-size: 13px; color: var(--ink-70); line-height: 1.75; margin-bottom: 16px; }
+
+.insight { background: var(--green-soft); border: 1px solid var(--green-mid); border-radius: var(--r-lg); padding: 20px 24px; margin-bottom: 24px; }
+.insight .i-label { font-size: 9px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--green); margin-bottom: 8px; display: block; }
+.insight p { font-size: 13px; color: var(--ink-70); line-height: 1.75; }
+.insight p strong { color: var(--ink); }
+
+.dark-box { background: var(--dark); border-radius: var(--r-lg); padding: 22px 26px; margin-bottom: 20px; }
+.dark-box p { font-size: 13px; color: rgba(255,255,255,0.60); line-height: 1.75; }
+.dark-box p strong { color: #fff; }
+
+/* GRIDS */
+.grid3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 24px; }
+.grid2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin-bottom: 24px; }
+@media(max-width:700px){ .grid3,.grid2{ grid-template-columns:1fr; } }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 20px 18px; }
+.card.hi { border-color: var(--green); border-width: 2px; }
+.c-label { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); margin-bottom: 8px; display: block; }
+.card h4 { font-family: 'DM Serif Display', serif; font-size: 18px; margin-bottom: 8px; line-height: 1.2; }
+.card p { font-size: 12px; color: var(--ink-70); line-height: 1.65; }
+.card ul { padding-left: 16px; }
+.card ul li { font-size: 12px; color: var(--ink-70); line-height: 1.65; margin-bottom: 4px; }
+
+/* TABLE */
+.tw { overflow-x: auto; margin-bottom: 24px; }
+table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; min-width: 460px; }
+th,td { padding: 11px 16px; text-align: left; font-size: 12px; border-bottom: 1px solid var(--border); }
+tr:last-child td { border-bottom: none; }
+th { font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; background: var(--bg-2); color: var(--ink-70); }
+td.hl { color: var(--green); font-weight: 600; }
+td.dim { color: var(--ink-40); }
+tr:nth-child(even) td { background: var(--bg); }
+
+/* NUMBERED LIST */
+.nlist { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+.ni { display: flex; gap: 12px; align-items: flex-start; }
+.nb { width: 26px; height: 26px; border-radius: 50%; background: var(--green-soft); border: 1px solid var(--green-mid); display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', serif; font-size: 12px; color: var(--green); flex-shrink: 0; margin-top: 2px; }
+.ni > div > strong { display: block; font-size: 12px; color: var(--ink); margin-bottom: 2px; }
+.ni > div > span { font-size: 12px; color: var(--ink-70); line-height: 1.6; }
+
+/* PHASES */
+.phases { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 24px; }
+@media(max-width:700px){ .phases{ grid-template-columns:repeat(2,1fr); } }
+.phase { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 16px 14px; }
+.p-label { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); margin-bottom: 6px; display: block; }
+.phase h4 { font-family: 'DM Serif Display', serif; font-size: 15px; margin-bottom: 6px; }
+.phase p { font-size: 11px; color: var(--ink-70); line-height: 1.6; }
+
+/* LEVER */
+.levers { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
+.lever { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 12px 14px; }
+.lnum { width: 28px; height: 28px; border-radius: 8px; background: var(--green-soft); border: 1px solid var(--green-mid); display: flex; align-items: center; justify-content: center; font-family: 'DM Serif Display', serif; font-size: 13px; color: var(--green); flex-shrink: 0; }
+.lever > div > strong { display: block; font-size: 12px; color: var(--ink); margin-bottom: 2px; }
+.lever > div > span { font-size: 12px; color: var(--ink-70); line-height: 1.55; }
+
+/* CRO LIST */
+.cro-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 24px; }
+.cro-item { display: flex; gap: 11px; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 12px 14px; }
+.cr { width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; flex-shrink: 0; }
+.cro-item.top .cr { background: var(--green); }
+.cro-item > div > strong { display: block; font-size: 12px; color: var(--ink); margin-bottom: 2px; }
+.cro-item > div > span { font-size: 12px; color: var(--ink-70); line-height: 1.55; }
+
+/* EMAIL ROWS */
+.elist { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 4px 20px; margin-bottom: 24px; }
+.erow { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.erow:last-child { border-bottom: none; }
+.eday { width: 48px; flex-shrink: 0; font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); padding-top: 2px; }
+.erow > div > strong { display: block; font-size: 12px; color: var(--ink); margin-bottom: 2px; }
+.erow > div > span { font-size: 12px; color: var(--ink-70); line-height: 1.55; }
+
+/* OQ */
+.oq-list { display: flex; flex-direction: column; gap: 6px; }
+.oq { display: flex; gap: 10px; align-items: flex-start; background: var(--amber-soft); border: 1px solid rgba(184,122,32,0.18); border-radius: var(--r); padding: 11px 13px; }
+.oq-n { font-size: 10px; font-weight: 700; color: var(--amber); flex-shrink: 0; padding-top: 1px; }
+.oq span { font-size: 12px; color: var(--ink-70); line-height: 1.55; }
+
+/* CHIPS */
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
+.chip { font-size: 11px; font-weight: 500; color: var(--ink-70); background: var(--surface); border: 1px solid var(--border); border-radius: 99px; padding: 4px 12px; }
+.chip.g { background: var(--green-soft); border-color: var(--green-mid); color: var(--green); font-weight: 600; }
+
+/* SEC LABEL */
+.sl { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-40); margin-bottom: 12px; display: block; }
+
+/* FOOTER */
+footer { background: var(--dark); padding: 36px 40px; text-align: center; font-size: 11px; color: rgba(255,255,255,0.25); line-height: 1.9; }
+footer strong { color: rgba(255,255,255,0.45); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">Hoom<span>.</span></a>
+    <div class="nav-links">
+      <a href="#problem">Problem</a>
+      <a href="#gtm">GTM</a>
+      <a href="#spots">Spots</a>
+      <a href="#optin">Opt-In</a>
+      <a href="#cro">CRO</a>
+      <a href="#vsl">VSL</a>
+      <a href="#email">Email</a>
+      <a href="#next">Next Steps</a>
+    </div>
+  </div>
+</nav>
+
+<section class="cover">
+  <div class="cover-tag">
+    <svg width="7" height="7" viewBox="0 0 24 24" fill="#6ee0a0"><circle cx="12" cy="12" r="10"/></svg>
+    Founder's Edition Campaign
+  </div>
+  <h1>Hoom One<br><em>GTM Deck</em></h1>
+  <p class="cover-sub">500 units. Self-hosted Kickstarter mechanics. Lab-grade home health testing, finally for everyone.</p>
+  <div class="cover-meta">
+    <div><span class="cm-label">Stage</span><span class="cm-val">Pre-Launch</span></div>
+    <div><span class="cm-label">Pre-orders</span><span class="cm-val">June 2026</span></div>
+    <div><span class="cm-label">Units</span><span class="cm-val">500 Founder's</span></div>
+    <div><span class="cm-label">Campaign close</span><span class="cm-val">July 15, 2026</span></div>
+  </div>
+</section>
+
+<section class="toc">
+  <div class="toc-inner">
+    <span class="sl">Contents</span>
+    <div class="toc-grid">
+      <a href="#problem" class="toc-item"><span class="toc-num">01</span><span class="toc-text">Problem + Positioning</span></a>
+      <a href="#gtm" class="toc-item"><span class="toc-num">02</span><span class="toc-text">GTM: Kickstarter Mechanics</span></a>
+      <a href="#spots" class="toc-item"><span class="toc-num">03</span><span class="toc-text">Selling Spots + Tier Stack</span></a>
+      <a href="#optin" class="toc-item"><span class="toc-num">04</span><span class="toc-text">Opt-In + Email Plan</span></a>
+      <a href="#cro" class="toc-item"><span class="toc-num">05</span><span class="toc-text">CRO</span></a>
+      <a href="#vsl" class="toc-item"><span class="toc-num">06</span><span class="toc-text">VSL</span></a>
+      <a href="#content" class="toc-item"><span class="toc-num">07</span><span class="toc-text">Content + Paid</span></a>
+      <a href="#next" class="toc-item"><span class="toc-num">08</span><span class="toc-text">Next Steps</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="main">
+
+  <!-- 01 — PROBLEM -->
+  <section class="slide" id="problem">
+    <div class="slide-header">
+      <div><span class="slide-num">01</span><h2>Problem + Positioning</h2></div>
+      <span class="slide-tag">Foundation</span>
+    </div>
+
+    <p class="lead">Most people fixing their health have no idea what they're breathing. 50% of homes have hidden mold. Standard monitors count particles. Professional inspections cost $400-800 and happen once. Nobody owns the ongoing, species-level answer — until Hoom.</p>
+
+    <div class="grid3">
+      <div class="card">
+        <span class="c-label">Standard Air Monitors</span>
+        <h4>Counts particles. Stops there.</h4>
+        <p>Cannot identify organisms, species, or origin. Tells you the number is bad — then leaves you there.</p>
+      </div>
+      <div class="card">
+        <span class="c-label">Professional Inspection</span>
+        <h4>$400-800. One day. Never again.</h4>
+        <p>Accurate but a single snapshot. No ongoing monitoring. Out of reach for most families.</p>
+      </div>
+      <div class="card hi">
+        <span class="c-label">Hoom One</span>
+        <h4>Continuous. Species-level. Actionable.</h4>
+        <p>Same qPCR used in hospitals and pharma labs — now continuous, consumer-accessible, priced below one inspection.</p>
+      </div>
+    </div>
+
+    <div class="insight">
+      <span class="i-label">Positioning</span>
+      <p><strong>"Standard air monitors tell you something is wrong. Hoom tells you what it is."</strong><br>The emotional core is not fear of mold — it is the exhaustion of searching for an answer existing tools cannot give. We sell the relief of finally knowing.</p>
+    </div>
+  </section>
+
+  <!-- 02 — GTM -->
+  <section class="slide" id="gtm">
+    <div class="slide-header">
+      <div><span class="slide-num">02</span><h2>GTM: Kickstarter Mechanics</h2></div>
+      <span class="slide-tag">Strategy</span>
+    </div>
+
+    <p class="lead">Kickstarter campaigns convert hardware pre-orders at rates a normal "coming soon" page never touches. The platform is not the magic. We run our own campaign on our own stack — keeping the list, the pixel, and 100% of margin.</p>
+
+    <span class="sl">The six psychological levers</span>
+    <div class="levers">
+      <div class="lever"><div class="lnum">1</div><div><strong>Finite goal</strong><span>500 units visible to everyone. A number filling up creates urgency without manufactured scarcity.</span></div></div>
+      <div class="lever"><div class="lnum">2</div><div><strong>Tiered rewards with scarcity</strong><span>Founder price, first 500 only, gone forever after the campaign closes.</span></div></div>
+      <div class="lever"><div class="lnum">3</div><div><strong>Time-box</strong><span>Campaign closes July 15 or at 500. Both ceilings drive urgency — structural, not invented.</span></div></div>
+      <div class="lever"><div class="lnum">4</div><div><strong>Visible momentum</strong><span>Live counter, progress bar, backer wall, "just reserved" ticker. Social proof compounds in real time.</span></div></div>
+      <div class="lever"><div class="lnum">5</div><div><strong>Founder story / build-in-public</strong><span>People back people and missions. Jordan's 40-year credibility is the story worth following.</span></div></div>
+      <div class="lever"><div class="lnum">6</div><div><strong>Stretch goals</strong><span>Mid-campaign re-energizers. Give the warm list a reason to come back, share, and upgrade.</span></div></div>
+    </div>
+
+    <span class="sl">Campaign timeline</span>
+    <div class="phases">
+      <div class="phase"><span class="p-label">Phase 0 — Now</span><h4>List Build</h4><p>Waitlist LP live. Free reserve captures email + SMS. Lean paid reservation campaign seeds pixel + list.</p></div>
+      <div class="phase"><span class="p-label">Phase 1 — Launch</span><h4>Day 0-3 Spike</h4><p>Email + SMS blast at a set hour. Concentrate demand into one window. Paid switches to retargeting the warm list.</p></div>
+      <div class="phase"><span class="p-label">Phase 2 — Mid</span><h4>Momentum</h4><p>Stretch goals unlock. Founder updates. Referral push. Scale winners, build lookalikes off deposit list.</p></div>
+      <div class="phase"><span class="p-label">Phase 3 — Close</span><h4>Final 72h</h4><p>Daily then hourly counter. "Final 50" push. Hard close at 500 or July 15. Founder pricing closes forever.</p></div>
+    </div>
+  </section>
+
+  <!-- 03 — SELLING SPOTS -->
+  <section class="slide" id="spots">
+    <div class="slide-header">
+      <div><span class="slide-num">03</span><h2>Selling Spots: Tier Stack</h2></div>
+      <span class="slide-tag">Conversion</span>
+    </div>
+
+    <div class="insight">
+      <span class="i-label">Core Insight</span>
+      <p>A free reservation costs nothing, so it signals nothing. <strong>A $35 refundable deposit is a genuine commitment signal.</strong> It filters tire-kickers, gives a real demand read before tooling spend, and turns reservers into backers who feel ownership and share.</p>
+    </div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Tier</th><th>Price</th><th>What they get</th><th>Cap</th><th>Job</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Free Reserve</strong></td><td class="hl">Free, no CC</td><td>Email + SMS updates, first access, locked Founder pricing window</td><td>Unlimited</td><td>Build the launch-day list</td></tr>
+          <tr><td><strong>Founder Deposit</strong></td><td class="hl">$35 refundable</td><td>Guaranteed 1 of 500, Founder price locked, priority shipping, Founder #___ on backer wall, bonus cartridge</td><td>500</td><td>The core backer. Counts toward live counter.</td></tr>
+          <tr><td><strong>Full Pre-Pay</strong></td><td class="hl">$250 all-in</td><td>Everything above + lowest price ever + first to ship (first 100) + 2 lab tests bundled</td><td>First 100</td><td>Cash up front. Funds tooling.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid3">
+      <div class="card"><span class="c-label">Live Counter</span><h4>"X of 500 claimed"</h4><p>Social proof + scarcity in one number. Triggers loss aversion. The highest-leverage single element on the page.</p></div>
+      <div class="card"><span class="c-label">Tier Scarcity</span><h4>"First 100 at $250 — 61 left"</h4><p>The deadline on a cheaper tier is more urgent than the campaign deadline. Drives upgrades from free to paid.</p></div>
+      <div class="card"><span class="c-label">Refundable Framing</span><h4>"Fully refundable until we ship."</h4><p>Kills the biggest pre-order objection. Say it near every CTA, in the form, in the FAQ, in every email.</p></div>
+    </div>
+  </section>
+
+  <!-- 04 — OPT-IN + EMAIL -->
+  <section class="slide" id="optin">
+    <div class="slide-header">
+      <div><span class="slide-num">04</span><h2>Opt-In + Email Plan</h2></div>
+      <span class="slide-tag">List Build + Nurture</span>
+    </div>
+
+    <div class="insight">
+      <span class="i-label">Why SMS is the spike weapon</span>
+      <p>Near-instant open rate. Launch-day SMS converts reservers to depositors faster than email-only. Getting the phone number at the free reservation stage is the highest-leverage pre-launch action. <strong>Spike size = list size × SMS opt-in rate.</strong> Frame it as a benefit on the form: "Add your number — we'll text you the exact hour it opens."</p>
+    </div>
+
+    <span class="sl">Pre-launch email sequence</span>
+    <div class="elist">
+      <div class="erow"><span class="eday">Day 0</span><div><strong>You're Founder #[X]</strong><span>Welcome. What 500 means. Campaign timeline. When pricing opens.</span></div></div>
+      <div class="erow"><span class="eday">Day +3</span><div><strong>What's actually in your home's air</strong><span>The problem at story-level. One real Fast Mold Testing finding (anonymized).</span></div></div>
+      <div class="erow"><span class="eday">Day +6</span><div><strong>Why your air purifier doesn't know what it's filtering</strong><span>qPCR vs. particle counting. The species-level gap explained simply.</span></div></div>
+      <div class="erow"><span class="eday">Day +9</span><div><strong>40 years testing homes before we built this</strong><span>Founder story. Why this only existed for commercial clients before.</span></div></div>
+      <div class="erow"><span class="eday">Day +12</span><div><strong>Add your phone — we'll text you the hour it opens</strong><span>Drive SMS opt-in. Launch date reminder. Tier previews.</span></div></div>
+      <div class="erow"><span class="eday">L-24h</span><div><strong>Tomorrow. Here's exactly how the first 500 works.</strong><span>Tier stack. Scarcity. CTA to upgrade to deposit if ready now.</span></div></div>
+    </div>
+
+    <span class="sl">Weekly broadcast format (30 / 30 / 30 / 10)</span>
+    <div class="grid2">
+      <div class="card">
+        <ul>
+          <li><strong>30% — The update.</strong> Campaign milestone, manufacturing news, counter crossing a threshold. Make the reader feel like an insider.</li>
+          <li style="margin-top:8px"><strong>30% — Why it matters.</strong> One education idea per email — problem, science, stakes. Builds belief before asking for anything.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <ul>
+          <li><strong>30% — Founder voice.</strong> Personal, direct, non-promotional. Something that would not appear in an ad. This is what makes the CTA land.</li>
+          <li style="margin-top:8px"><strong>10% — One CTA.</strong> Single clear ask at the bottom after the narrative earns it. Pre-launch: upgrade to SMS / share. Launch window: claim deposit / final spots.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 — CRO -->
+  <section class="slide" id="cro">
+    <div class="slide-header">
+      <div><span class="slide-num">05</span><h2>CRO</h2></div>
+      <span class="slide-tag">Conversion Rate Optimization</span>
+    </div>
+
+    <p class="lead">The core principle: remove every objection except "I need to decide now." Every element on the page either creates urgency or kills friction.</p>
+
+    <span class="sl">Above the fold — must have all of these</span>
+    <div class="chips">
+      <span class="chip g">Live counter visible without scrolling</span>
+      <span class="chip g">Progress bar</span>
+      <span class="chip g">Countdown timer</span>
+      <span class="chip g">CTA: Claim Founder Spot</span>
+      <span class="chip g">Trust strip: Free · No CC · Fully refundable</span>
+      <span class="chip">Mobile-first: one decision per screen</span>
+      <span class="chip">Form visible at 390px without scrolling</span>
+    </div>
+
+    <span class="sl">Highest-leverage elements (in priority order)</span>
+    <div class="cro-list">
+      <div class="cro-item top"><div class="cr">1</div><div><strong>Live counter</strong><span>Social proof + scarcity in one number. Ticking upward triggers loss aversion. Do not hide it on mobile.</span></div></div>
+      <div class="cro-item top"><div class="cr">2</div><div><strong>Refundable framing everywhere</strong><span>"Fully refundable until we ship" kills the biggest pre-order objection. Repetition is not redundancy here.</span></div></div>
+      <div class="cro-item top"><div class="cr">3</div><div><strong>SMS opt-in pitch</strong><span>Framed as a feature: "Add your number — we'll text you the exact hour it opens." Not a field — a benefit.</span></div></div>
+      <div class="cro-item"><div class="cr">4</div><div><strong>Backer wall</strong><span>Names + Founder numbers = social proof + identity activation. Seeing others committed reduces perceived risk.</span></div></div>
+      <div class="cro-item"><div class="cr">5</div><div><strong>FAQ priority box</strong><span>Top 2 objections ("Why commit now?" + "Is the deposit refundable?") go in a highlighted box before the accordion. Most visitors read these two and convert or leave.</span></div></div>
+    </div>
+  </section>
+
+  <!-- 06 — VSL -->
+  <section class="slide" id="vsl">
+    <div class="slide-header">
+      <div><span class="slide-num">06</span><h2>VSL: Founder Story on the Page</h2></div>
+      <span class="slide-tag">Video Sales Letter</span>
+    </div>
+
+    <div class="insight">
+      <span class="i-label">Why it matters</span>
+      <p>Kickstarter's highest-converting campaigns lead with a video — not because it explains the product, but because <strong>people back people.</strong> A founder on camera for 8 minutes builds more trust than 8 pages of copy. It is the fastest path from "what is this" to "I want one."</p>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <span class="c-label">Placement</span>
+        <h4>Right after the hero</h4>
+        <p>Before the problem/stats section. Heading: "Why Jordan built Hoom. In his own words." VSL CTA button below the player links back to the form.</p>
+        <p style="margin-top:10px;font-size:12px;color:var(--ink-70)"><strong>Format:</strong> Jordan to camera. Well-lit, home or lab setting. Authentic authority, not polished marketing. Under 12 min. Captions for muted mobile. Host on YouTube (unlisted) or Vimeo.</p>
+      </div>
+      <div class="card">
+        <span class="c-label">Outline (8-12 min)</span>
+        <h4>What Jordan covers</h4>
+        <div class="nlist" style="margin-bottom:0">
+          <div class="ni"><div class="nb">1</div><div><strong>The hook</strong><span>One real finding from a professional test — specific, visceral.</span></div></div>
+          <div class="ni"><div class="nb">2</div><div><strong>The gap</strong><span>Why this technology only existed for commercial clients.</span></div></div>
+          <div class="ni"><div class="nb">3</div><div><strong>The team</strong><span>Fast Mold Testing + Amazon/Meta engineering.</span></div></div>
+          <div class="ni"><div class="nb">4</div><div><strong>The product</strong><span>What Hoom does, how it works, what it finds.</span></div></div>
+          <div class="ni"><div class="nb">5</div><div><strong>The ask</strong><span>500 units. Here is the deal. Here is why now.</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dark-box">
+      <p><strong>Status:</strong> VSL section is live on the landing page (v4) with a placeholder poster and play button. Drop the video file at <code style="background:rgba(255,255,255,0.06);padding:2px 7px;border-radius:4px;font-size:11px">../raw/hoom-vsl.mp4</code> or replace with a YouTube/Vimeo embed.</p>
+    </div>
+  </section>
+
+  <!-- 07 — CONTENT + PAID -->
+  <section class="slide" id="content">
+    <div class="slide-header">
+      <div><span class="slide-num">07</span><h2>Content + Paid</h2></div>
+      <span class="slide-tag">Organic + Ads</span>
+    </div>
+
+    <span class="sl">Content pillars</span>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Pillar</th><th>Share</th><th>What it does</th><th>Example formats</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Education</strong></td><td class="hl">30%</td><td>Teach about biological air threats people didn't know existed</td><td>qPCR explainer, mold species list, "why your purifier misses this"</td></tr>
+          <tr><td><strong>Problem Amplification</strong></td><td class="hl">30%</td><td>Make the invisible threat real and personal</td><td>Test reveals, before/after, real findings from Fast Mold Testing cases</td></tr>
+          <tr><td><strong>Build-in-Public</strong></td><td class="hl">30%</td><td>Build the campaign narrative and backer culture</td><td>Counter milestones, factory/lab updates, stretch goal unlocks</td></tr>
+          <tr><td><strong>Selling</strong></td><td class="hl">10%</td><td>Direct reservation push</td><td>Tier scarcity, campaign deadline, "X of 500 claimed" creative</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <span class="sl">Paid: two-phase model</span>
+    <div class="grid2">
+      <div class="card">
+        <span class="c-label">Phase 0 — Pre-launch</span>
+        <h4>Build the list cheap</h4>
+        <p>Objective: lead capture — free reservation, no CC. Low friction, low CPC. Keep spend lean. Everything goes into retargeting on launch day.</p>
+        <p style="margin-top:8px;font-size:12px">Audiences: health-conscious homeowners, parents, allergy/asthma, new homeowner intent. 2-3 hooks max to start.</p>
+      </div>
+      <div class="card">
+        <span class="c-label">Phase 1-3 — Campaign</span>
+        <h4>Detonate on a warm list</h4>
+        <p>Retargeting (best returns): everyone who reserved, visited, or engaged → push to deposit tier with scarcity messaging.</p>
+        <p style="margin-top:8px;font-size:12px">Prospecting: scale winning awareness hook. Build lookalikes off the deposit list — not the free list.</p>
+      </div>
+    </div>
+
+    <span class="sl">Viral content priorities</span>
+    <div class="nlist">
+      <div class="ni"><div class="nb">1</div><div><strong>The Test Reveal</strong><span>Home looks clean. Cut to lab results. Works on every platform, every audience.</span></div></div>
+      <div class="ni"><div class="nb">2</div><div><strong>"Air Purifier Doesn't Know" Series</strong><span>Factual gap, not a takedown. Compare what monitors measure vs. what Hoom identifies.</span></div></div>
+      <div class="ni"><div class="nb">3</div><div><strong>The Parent Story</strong><span>Kid with chronic symptoms, parents tried everything, Hoom found the source. Source from Fast Mold Testing customer base.</span></div></div>
+    </div>
+  </section>
+
+  <!-- 08 — NEXT STEPS -->
+  <section class="slide" id="next">
+    <div class="slide-header">
+      <div><span class="slide-num">08</span><h2>Next Steps</h2></div>
+      <span class="slide-tag">Open Items</span>
+    </div>
+
+    <p class="lead">What needs Jordan's input before the campaign can go live.</p>
+
+    <div class="oq-list">
+      <div class="oq"><span class="oq-n">1</span><span><strong>Record the VSL</strong> — Jordan on camera, 8-12 min, founder story outline above. Drop file or upload to YouTube unlisted.</span></div>
+      <div class="oq"><span class="oq-n">2</span><span><strong>Hero image</strong> — confirm the image from hoom.one for the landing page. Right-click → copy image address → drop into the page's <code>src</code>.</span></div>
+      <div class="oq"><span class="oq-n">3</span><span><strong>Co-founder name</strong> — fill in the <code>[Co-Founder]</code> placeholder in the landing page team section.</span></div>
+      <div class="oq"><span class="oq-n">4</span><span><strong>Deposit amount confirmed</strong> — working assumption is $35 refundable, applied to order at purchase.</span></div>
+      <div class="oq"><span class="oq-n">5</span><span><strong>Stretch goal rewards confirmed margin-safe</strong> — extra cartridge at 100, extra lab test at 250, community map at 400.</span></div>
+      <div class="oq"><span class="oq-n">6</span><span><strong>Email + SMS platform live</strong> — Klaviyo recommended. Confirm if already set up and connected to the form.</span></div>
+      <div class="oq"><span class="oq-n">7</span><span><strong>Shopify campaign page</strong> — build and configure for deposit + pre-pay processing with live counter.</span></div>
+      <div class="oq"><span class="oq-n">8</span><span><strong>2-3 Fast Mold Testing customers for UGC</strong> — willing to be filmed for testimonial + test reveal content.</span></div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <strong>Hoom One — GTM Deck</strong><br>
+  Founder's Edition &middot; 500 Units &middot; Campaign closes July 15, 2026<br>
+  hoom.one &nbsp;&middot;&nbsp; hello@hoom.one
+</footer>
+
+</body>
+</html>

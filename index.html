@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hoom One — Founder's Edition</title>
+<meta name="description" content="Lab-grade genetic testing for your home. Identifies mold, allergens and pathogens at the species level. 500 Founder units. Free to reserve, fully refundable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:        #0c1219;
+  --ink-70:     rgba(12,18,25,0.70);
+  --ink-40:     rgba(12,18,25,0.40);
+  --ink-12:     rgba(12,18,25,0.12);
+  --bg:         #f9f8f5;
+  --bg-2:       #f2f0ea;
+  --surface:    #ffffff;
+  --dark:       #0c1219;
+  --dark-2:     #141c27;
+  --green:      #2d7a4f;
+  --green-soft: rgba(45,122,79,0.08);
+  --green-mid:  rgba(45,122,79,0.20);
+  --red:        #b83232;
+  --amber:      #b87a20;
+  --amber-soft: rgba(184,122,32,0.10);
+  --border:     rgba(12,18,25,0.09);
+  --border-dark:rgba(255,255,255,0.09);
+  --r:    10px;
+  --r-lg: 18px;
+  --r-xl: 28px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── TYPE ── */
+h1, h2, h3, h4 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  line-height: 1.12;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+em { font-style: italic; }
+.serif-em { font-family: 'DM Serif Display', serif; font-style: italic; }
+
+/* ── LAYOUT ── */
+.wrap       { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.wrap.mid   { max-width: 800px; }
+.wrap.tight { max-width: 640px; }
+.section    { padding: 128px 0; }
+.s-white    { background: var(--surface); }
+.s-cream    { background: var(--bg); }
+.s-tinted   { background: var(--bg-2); }
+.s-dark     { background: var(--dark); color: #fff; }
+.s-dark2    { background: var(--dark-2); color: #fff; }
+
+.eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.20em;
+  text-transform: uppercase; color: var(--green);
+  margin-bottom: 20px; display: block;
+}
+.eyebrow.dim { color: rgba(45,122,79,0.65); }
+.tc { text-align: center; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+
+/* ── REVEAL ── */
+.rv { opacity: 0; transform: translateY(24px); transition: opacity 0.75s ease, transform 0.75s ease; }
+.rv.in { opacity: 1; transform: none; }
+.rv.d1 { transition-delay: 0.08s; } .rv.d2 { transition-delay: 0.18s; }
+.rv.d3 { transition-delay: 0.28s; } .rv.d4 { transition-delay: 0.38s; }
+
+/* ── ICONS (inline SVG helpers) ── */
+.icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+/* ── CAMPAIGN BANNER ── */
+.banner {
+  background: var(--dark);
+  padding: 13px 24px;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 0.01em;
+  position: relative; z-index: 200;
+}
+.banner strong { color: #fff; }
+.banner-cd {
+  display: inline-flex; align-items: center; gap: 2px;
+  font-weight: 700; font-variant-numeric: tabular-nums;
+  background: rgba(255,255,255,0.10); border-radius: 6px;
+  padding: 2px 10px; margin: 0 6px;
+  letter-spacing: 0.05em; color: #fff;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(249,248,245,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1120px; margin: 0 auto; padding: 0 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 62px; gap: 20px;
+}
+.nav-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px; color: var(--ink); text-decoration: none; flex-shrink: 0;
+}
+.nav-logo span { color: var(--green); }
+
+.nav-pill {
+  display: flex; align-items: center; gap: 9px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 99px; padding: 6px 16px;
+  font-size: 12px; font-weight: 600; color: var(--ink); flex-shrink: 0;
+}
+.nav-pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 1.8s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.nav-pill-num { color: var(--green); font-variant-numeric: tabular-nums; }
+
+.nav-links { display: flex; gap: 32px; }
+.nav-links a { font-size: 13px; font-weight: 500; color: var(--ink-70); text-decoration: none; transition: color .2s; }
+.nav-links a:hover { color: var(--ink); }
+
+.btn-nav {
+  background: var(--ink); color: #fff;
+  border: none; border-radius: 99px;
+  font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600;
+  padding: 10px 22px; cursor: pointer; text-decoration: none; white-space: nowrap;
+  transition: background .2s, transform .15s;
+}
+.btn-nav:hover { background: var(--green); transform: translateY(-1px); }
+
+@media(max-width:780px){ .nav-links,.nav-pill{ display:none; } }
+
+/* ── HERO ── */
+.hero {
+  padding: 88px 0 100px;
+  position: relative;
+  overflow: hidden;
+  background: var(--dark);
+}
+/* hero background image */
+.hero-img-wrap {
+  position: absolute; inset: 0; z-index: 0;
+}
+.hero-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.38;
+}
+/* gradient overlay */
+.hero-overlay {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(
+    105deg,
+    rgba(12,18,25,0.72) 0%,
+    rgba(12,18,25,0.50) 45%,
+    rgba(12,18,25,0.25) 100%
+  );
+}
+.hero-grid {
+  max-width: 1120px; margin: 0 auto; padding: 0 32px;
+  display: grid; grid-template-columns: 1fr 420px; gap: 72px; align-items: start;
+  position: relative; z-index: 2;
+}
+@media(max-width:900px){ .hero-grid{ grid-template-columns:1fr; gap:56px; } }
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(45,122,79,0.22); border: 1px solid rgba(45,122,79,0.45);
+  border-radius: 99px; padding: 6px 16px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: #6ee0a0; margin-bottom: 28px;
+}
+.hero h1 {
+  font-size: clamp(38px, 5.2vw, 62px);
+  color: #fff; margin-bottom: 24px;
+}
+.hero-sub {
+  font-size: 18px; color: rgba(255,255,255,0.80); line-height: 1.7;
+  margin-bottom: 36px; max-width: 500px;
+}
+
+/* Progress */
+.hero-progress { margin-bottom: 36px; }
+.progress-labels {
+  display: flex; justify-content: space-between; margin-bottom: 10px;
+}
+.progress-labels span { font-size: 13px; color: rgba(255,255,255,0.65); }
+.progress-labels strong { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; color: #fff; }
+.track { height: 6px; background: rgba(255,255,255,0.15); border-radius: 99px; overflow: hidden; }
+.fill { height: 100%; background: var(--green); border-radius: 99px; width: 0%; transition: width 1.4s cubic-bezier(.22,1,.36,1); }
+.progress-note { font-size: 11px; color: rgba(255,255,255,0.42); margin-top: 8px; }
+
+/* Chips — glass on dark hero */
+.chips { display: flex; flex-wrap: wrap; gap: 9px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.85);
+  background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 99px; padding: 6px 14px;
+  backdrop-filter: blur(8px);
+}
+.chip svg { color: #6ee0a0; }
+
+/* ── VSL SECTION ── */
+.vsl-section { padding: 128px 0; background: var(--dark-2); }
+.vsl-wrap { max-width: 900px; margin: 0 auto; padding: 0 32px; }
+.vsl-player {
+  position: relative; border-radius: var(--r-xl); overflow: hidden;
+  background: #000; aspect-ratio: 16/9;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.55);
+  cursor: pointer;
+}
+.vsl-player video,
+.vsl-poster {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.vsl-poster {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #0c1219 0%, #141c27 50%, #0f231a 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.vsl-poster-inner { text-align: center; }
+.vsl-poster-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: rgba(255,255,255,0.35);
+  margin-bottom: 24px; display: block;
+}
+.vsl-play-btn {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: var(--green); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 24px;
+  transition: transform .2s, background .2s;
+  box-shadow: 0 0 0 16px rgba(45,122,79,0.15);
+}
+.vsl-play-btn:hover { transform: scale(1.08); background: #3a9962; }
+.vsl-play-btn svg { margin-left: 4px; } /* optical center for play icon */
+.vsl-poster-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(20px, 2.5vw, 28px); color: #fff; line-height: 1.3;
+  max-width: 500px; margin: 0 auto;
+}
+.vsl-poster-sub {
+  font-size: 14px; color: rgba(255,255,255,0.45);
+  margin-top: 10px; line-height: 1.55;
+}
+.vsl-overlay {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity .2s;
+}
+.vsl-overlay.hidden { opacity: 0; pointer-events: none; }
+.vsl-meta {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px; margin-top: 24px;
+}
+.vsl-meta-title {
+  font-family: 'DM Serif Display', serif; font-size: 18px; color: #fff;
+}
+.vsl-meta-sub { font-size: 13px; color: rgba(255,255,255,0.45); margin-top: 2px; }
+.vsl-cta-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--green); color: #fff; border-radius: 99px;
+  font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600;
+  padding: 10px 22px; text-decoration: none;
+  transition: background .2s, transform .15s; white-space: nowrap;
+}
+.vsl-cta-link:hover { background: #3a9962; transform: translateY(-1px); }
+
+/* ── FORM CARD ── */
+.form-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-xl); padding: 36px 32px;
+  box-shadow: 0 8px 48px rgba(12,18,25,0.08), 0 1px 4px rgba(12,18,25,0.04);
+  position: sticky; top: 76px;
+}
+.form-card h3 { font-size: 24px; margin-bottom: 4px; }
+.form-card-sub { font-size: 13px; color: var(--ink-40); margin-bottom: 24px; line-height: 1.5; }
+
+.field { margin-bottom: 14px; }
+.field label {
+  display: block; font-size: 10px; font-weight: 700;
+  letter-spacing: 0.10em; text-transform: uppercase; color: var(--ink-40); margin-bottom: 7px;
+}
+.field input {
+  width: 100%; border: 1px solid var(--border); border-radius: var(--r);
+  padding: 13px 15px; font-family: 'Inter', sans-serif;
+  font-size: 14px; color: var(--ink); background: var(--bg);
+  outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.field input:focus { border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+.field-note { font-size: 11px; color: var(--ink-40); margin-top: 5px; line-height: 1.5; }
+
+/* SMS benefit call-out */
+.sms-callout {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: var(--green-soft); border: 1px solid var(--green-mid);
+  border-radius: var(--r); padding: 12px 14px; margin-bottom: 16px;
+}
+.sms-callout-text { font-size: 12px; color: var(--ink-70); line-height: 1.5; }
+.sms-callout-text strong { color: var(--ink); display: block; margin-bottom: 2px; }
+
+/* Tier selector */
+.tier-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.10em;
+  text-transform: uppercase; color: var(--ink-40); margin-bottom: 9px; display: block;
+}
+.tiers { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+.tier {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 13px 14px; border: 1.5px solid var(--border);
+  border-radius: var(--r); cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.tier:hover { border-color: var(--green); background: var(--green-soft); }
+.tier.sel { border-color: var(--green); background: var(--green-soft); }
+.tier input[type="radio"] { margin-top: 2px; accent-color: var(--green); flex-shrink: 0; }
+.tier-body { flex: 1; }
+.tier-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+.tier-desc { font-size: 11px; color: var(--ink-70); margin-top: 2px; line-height: 1.4; }
+.tier-sc {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+  color: var(--amber); background: var(--amber-soft); border-radius: 99px;
+  padding: 2px 8px; display: inline-block; margin-top: 4px;
+}
+.tier-price { font-size: 13px; font-weight: 700; color: var(--green); white-space: nowrap; }
+
+.btn-primary {
+  width: 100%; background: var(--ink); color: #fff;
+  border: none; border-radius: var(--r);
+  font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600;
+  padding: 16px; cursor: pointer; letter-spacing: 0.01em;
+  transition: background .2s, transform .15s; margin-bottom: 14px;
+}
+.btn-primary:hover { background: var(--green); transform: translateY(-1px); }
+
+.trust-row {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 16px;
+}
+.trust-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--ink-40); }
+.trust-item svg { color: var(--green); }
+
+/* success */
+.success-state { display: none; text-align: center; padding: 8px 0; }
+.founder-num { font-family: 'DM Serif Display', serif; font-size: 56px; color: var(--green); line-height: 1; margin-bottom: 6px; }
+.founder-label { font-size: 12px; color: var(--ink-40); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 20px; }
+.success-msg { font-size: 15px; color: var(--ink-70); line-height: 1.65; margin-bottom: 16px; }
+.success-sms {
+  display: none; font-size: 12px; color: var(--ink-70);
+  background: var(--green-soft); border: 1px solid var(--green-mid);
+  border-radius: var(--r); padding: 12px 16px; line-height: 1.55;
+}
+
+/* ── TICKER ── */
+.ticker-wrap { background: var(--dark); overflow: hidden; }
+.ticker-track {
+  display: flex; width: max-content;
+  animation: marquee 36s linear infinite; padding: 15px 0;
+}
+.ticker-track:hover { animation-play-state: paused; }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.t-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 40px; white-space: nowrap;
+  font-size: 12px; color: rgba(255,255,255,0.5);
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+.t-item strong { color: #fff; font-weight: 600; }
+.t-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+.t-time { color: rgba(255,255,255,0.28); }
+
+/* ── STATS BAR ── */
+.stats-bar {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  border: 1px solid var(--border); border-radius: var(--r-lg);
+  overflow: hidden; margin-top: 72px;
+}
+@media(max-width:600px){ .stats-bar{ grid-template-columns:1fr; } }
+.stat-cell {
+  padding: 36px 32px; background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+.stat-cell:last-child { border-right: none; }
+.stat-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 44px; color: var(--ink); line-height: 1; margin-bottom: 6px;
+}
+.stat-label { font-size: 13px; color: var(--ink-70); line-height: 1.5; }
+.stat-src { font-size: 10px; color: var(--ink-40); margin-top: 6px; }
+
+/* ── PROBLEM ── */
+.problem-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 64px;
+}
+@media(max-width:700px){ .problem-grid{ grid-template-columns:1fr; } }
+.p-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 36px 30px;
+}
+.p-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: #fef2f2; border: 1px solid rgba(184,50,50,0.12);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 22px;
+}
+.p-card h4 { font-size: 20px; margin-bottom: 10px; }
+.p-card p { font-size: 14px; color: var(--ink-70); line-height: 1.7; }
+.p-tag {
+  display: inline-block; margin-top: 16px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase;
+  color: var(--red); padding: 4px 10px; background: #fef2f2; border-radius: 99px;
+}
+.problem-bridge {
+  margin-top: 72px; text-align: center; max-width: 640px;
+  margin-left: auto; margin-right: auto;
+}
+.problem-bridge p { font-size: 21px; color: var(--ink-70); line-height: 1.65; }
+.problem-bridge strong { color: var(--ink); }
+
+/* ── HOW IT WORKS ── */
+.steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 48px; margin-top: 72px; }
+@media(max-width:700px){ .steps{ grid-template-columns:1fr; } }
+.step-num-badge {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--green-soft); border: 1px solid var(--green-mid);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--green);
+  margin-bottom: 22px;
+}
+.step h4 { font-size: 21px; margin-bottom: 10px; }
+.step p { font-size: 14px; color: var(--ink-70); line-height: 1.7; }
+
+/* Prototype placeholder */
+.prototype-wrap {
+  margin-top: 80px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch;
+}
+@media(max-width:700px){ .prototype-wrap{ grid-template-columns:1fr; } }
+.prototype-placeholder {
+  background: var(--bg-2); border: 2px dashed var(--ink-12);
+  border-radius: var(--r-xl); min-height: 360px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; color: var(--ink-40); text-align: center; padding: 32px;
+}
+.prototype-placeholder svg { opacity: 0.35; }
+.prototype-placeholder span { font-size: 13px; font-weight: 500; line-height: 1.5; }
+
+.app-mockup {
+  background: var(--dark); border-radius: var(--r-xl); padding: 32px; color: #fff;
+}
+.app-header { margin-bottom: 24px; }
+.app-title { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.5); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 4px; }
+.app-subtitle { font-size: 11px; color: rgba(255,255,255,0.3); }
+.result-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.result-row:last-child { border-bottom: none; }
+.result-label { font-size: 13px; color: rgba(255,255,255,0.7); }
+.badge {
+  font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 99px;
+}
+.badge-alert { background: rgba(184,50,50,0.18); color: #f87171; }
+.badge-warn  { background: rgba(184,122,32,0.18); color: #fbbf24; }
+.badge-ok    { background: rgba(45,122,79,0.18); color: #4ade80; }
+.app-action {
+  margin-top: 20px; padding: 16px;
+  background: rgba(255,255,255,0.04); border-radius: var(--r);
+  font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.55;
+}
+.app-action strong { color: #f87171; }
+
+/* ── COMPARISON ── */
+.compare-scroll { margin-top: 64px; overflow-x: auto; }
+.ctable {
+  width: 100%; border-collapse: collapse;
+  border: 1px solid var(--border); border-radius: var(--r-lg);
+  overflow: hidden; min-width: 560px;
+}
+.ctable th, .ctable td {
+  padding: 14px 20px; text-align: center;
+  font-size: 13px; border-bottom: 1px solid var(--border);
+}
+.ctable tr:last-child td { border-bottom: none; }
+.ctable th {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.10em;
+  text-transform: uppercase; background: var(--bg-2); color: var(--ink-70); padding: 16px 20px;
+}
+.ctable td:first-child { text-align: left; color: var(--ink-70); background: var(--surface); }
+.hoom-col { background: var(--green-soft) !important; }
+.hoom-head { background: var(--green) !important; color: #fff !important; }
+.ic-yes { color: var(--green); }
+.ic-no  { color: var(--ink-12); }
+.ic-partial { color: var(--amber); font-size: 12px; }
+
+/* ── ABOUT / FOUNDER ── */
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; margin-top: 72px;
+}
+@media(max-width:800px){ .about-grid{ grid-template-columns:1fr; gap:48px; } }
+.founder-photo {
+  background: var(--bg-2); border: 2px dashed var(--ink-12);
+  border-radius: var(--r-xl); aspect-ratio: 4/5;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; color: var(--ink-40); text-align: center; padding: 32px;
+}
+.founder-photo svg { opacity: 0.35; }
+.founder-photo span { font-size: 12px; font-weight: 500; }
+.founder-copy h2 { font-size: clamp(28px, 3.5vw, 40px); margin-bottom: 24px; }
+.founder-copy p { font-size: 15px; color: var(--ink-70); line-height: 1.75; margin-bottom: 18px; }
+.founder-copy p:last-of-type { margin-bottom: 0; }
+.founder-name { font-family: 'DM Serif Display', serif; font-size: 20px; margin-bottom: 2px; }
+.founder-title { font-size: 12px; color: var(--ink-40); font-weight: 500; letter-spacing: 0.04em; }
+
+.fmt-strip {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 36px;
+  background: var(--bg-2); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 28px 36px; margin-top: 48px;
+}
+.fmt-name { font-family: 'DM Serif Display', serif; font-size: 18px; flex-shrink: 0; }
+.fmt-name span { color: var(--green); }
+.fmt-stats { display: flex; gap: 36px; flex-wrap: wrap; }
+.fmt-s { display: flex; flex-direction: column; gap: 2px; }
+.fmt-s-num { font-family: 'DM Serif Display', serif; font-size: 26px; line-height: 1; }
+.fmt-s-label { font-size: 11px; color: var(--ink-40); font-weight: 500; }
+
+/* ── TEAM ── */
+.team-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 56px; }
+@media(max-width:700px){ .team-grid{ grid-template-columns:1fr; } }
+.team-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 28px; text-align: center;
+}
+.team-ava {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--bg-2); border: 1px solid var(--border);
+  margin: 0 auto 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--green);
+}
+.team-name { font-family: 'DM Serif Display', serif; font-size: 19px; margin-bottom: 3px; }
+.team-role { font-size: 11px; font-weight: 700; color: var(--green); letter-spacing: 0.10em; text-transform: uppercase; margin-bottom: 12px; }
+.team-bio { font-size: 13px; color: var(--ink-70); line-height: 1.65; }
+
+/* ── TESTIMONIALS ── */
+.tcard-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+@media(max-width:700px){ .tcard-grid{ grid-template-columns:1fr; } }
+.tcard {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 32px;
+}
+.tcard-finding {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--red); background: #fef2f2; border-radius: 99px;
+  padding: 4px 12px; margin-bottom: 16px;
+}
+.tcard-text { font-size: 14px; color: var(--ink-70); line-height: 1.75; margin-bottom: 22px; }
+.tcard-attr { display: flex; align-items: center; gap: 10px; }
+.tcard-init {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--bg-2); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: var(--ink-70); flex-shrink: 0;
+}
+.tcard-name { font-size: 13px; font-weight: 600; }
+.tcard-sub { font-size: 11px; color: var(--ink-40); margin-top: 1px; }
+.tcard-src { font-size: 10px; color: var(--ink-40); margin-top: 3px; }
+
+.tintro { max-width: 540px; margin: 0 auto 48px; text-align: center; }
+.tintro p { font-size: 15px; color: var(--ink-70); line-height: 1.75; }
+
+/* ── EMAIL + SMS JOURNEY ── */
+.journey {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 2px;
+  margin-top: 64px; border: 1px solid var(--border);
+  border-radius: var(--r-lg); overflow: hidden;
+}
+@media(max-width:720px){ .journey{ grid-template-columns:1fr 1fr; } }
+@media(max-width:440px){ .journey{ grid-template-columns:1fr; } }
+.journey-step {
+  background: var(--surface); padding: 28px 24px;
+  border-right: 1px solid var(--border); position: relative;
+}
+.journey-step:last-child { border-right: none; }
+.journey-num {
+  font-family: 'DM Serif Display', serif; font-size: 12px; color: var(--green);
+  font-variant-numeric: tabular-nums; margin-bottom: 12px; display: block;
+  letter-spacing: 0.04em;
+}
+.journey-icon { margin-bottom: 14px; color: var(--green); }
+.journey-step h4 { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 6px; font-family: 'Inter', sans-serif; }
+.journey-step p { font-size: 12px; color: var(--ink-70); line-height: 1.6; }
+.journey-channel {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--green); background: var(--green-soft); border-radius: 99px;
+  padding: 3px 9px; margin-top: 10px;
+}
+
+/* ── TIER STACK ── */
+.tier-stack { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 64px; }
+@media(max-width:800px){ .tier-stack{ grid-template-columns:1fr; } }
+.tc-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-xl); padding: 32px; position: relative;
+}
+.tc-card.featured { border-color: var(--green); border-width: 2px; box-shadow: 0 0 0 4px var(--green-soft); }
+.tc-badge {
+  position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+  background: var(--green); color: #fff;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase;
+  padding: 4px 16px; border-radius: 99px; white-space: nowrap;
+}
+.tc-name { font-size: 24px; margin-bottom: 6px; }
+.tc-price { font-size: 32px; font-weight: 700; color: var(--ink); line-height: 1; margin-bottom: 4px; }
+.tc-price sub { font-size: 14px; font-weight: 400; color: var(--ink-40); }
+.tc-sc { font-size: 11px; font-weight: 700; color: var(--amber); display: flex; align-items: center; gap: 6px; margin-bottom: 24px; }
+.tc-sc::before { content:""; width:6px;height:6px;border-radius:50%;background:var(--amber);flex-shrink:0; }
+.perks { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-bottom: 28px; }
+.perks li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; color: var(--ink-70); line-height: 1.5; }
+.perks li svg { color: var(--green); flex-shrink: 0; margin-top: 2px; }
+.btn-tier {
+  display: block; width: 100%; text-align: center;
+  background: var(--ink); color: #fff; border: none; border-radius: var(--r);
+  font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600;
+  padding: 14px; cursor: pointer; text-decoration: none;
+  transition: background .2s, transform .15s;
+}
+.btn-tier:hover { background: var(--green); transform: translateY(-1px); }
+.btn-tier.outline {
+  background: transparent; color: var(--ink); border: 1.5px solid var(--border);
+}
+.btn-tier.outline:hover { border-color: var(--green); color: var(--green); background: var(--green-soft); transform: none; }
+.tc-refund { font-size: 11px; color: var(--ink-40); text-align: center; margin-top: 10px; }
+
+/* Pricing table */
+.pricing-table-wrap {
+  margin-top: 48px; border: 1px solid var(--border);
+  border-radius: var(--r-lg); overflow: hidden;
+}
+.pricing-table-wrap table { width: 100%; border-collapse: collapse; }
+.pricing-table-wrap th, .pricing-table-wrap td {
+  padding: 14px 22px; text-align: left; font-size: 13px; border-bottom: 1px solid var(--border);
+}
+.pricing-table-wrap tr:last-child td { border-bottom: none; }
+.pricing-table-wrap th { font-size: 10px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; background: var(--bg-2); color: var(--ink-70); }
+.pricing-table-wrap td.hl { color: var(--green); font-weight: 600; }
+.value-note {
+  background: var(--green-soft); border: 1px solid var(--green-mid);
+  border-radius: var(--r); padding: 18px 22px; margin-top: 20px;
+  font-size: 14px; color: var(--ink-70); line-height: 1.7;
+}
+.value-note strong { color: var(--ink); }
+
+/* ── STRETCH ── */
+.stretch-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 56px; }
+@media(max-width:700px){ .stretch-grid{ grid-template-columns:1fr; } }
+.sg-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 28px;
+}
+.sg-card.done { border-color: var(--green); }
+.sg-card.dim { opacity: 0.6; }
+.sg-thresh { font-size: 10px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; color: var(--ink-40); margin-bottom: 8px; }
+.sg-thresh.done { color: var(--green); }
+.sg-reward { font-size: 16px; font-weight: 600; margin-bottom: 7px; }
+.sg-desc { font-size: 13px; color: var(--ink-70); line-height: 1.6; }
+.sg-status {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 99px; margin-top: 14px;
+}
+.sg-status.locked { background: var(--bg-2); color: var(--ink-40); }
+.sg-status.unlocked { background: var(--green-soft); color: var(--green); }
+
+/* ── BACKER WALL ── */
+.backer-wall {
+  background: var(--bg-2); border: 1px solid var(--border);
+  border-radius: var(--r-xl); padding: 44px; margin-top: 0;
+}
+.bw-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+.bw-title { font-size: 24px; }
+.bw-pill { background: var(--green); color: #fff; font-size: 13px; font-weight: 700; padding: 6px 18px; border-radius: 99px; font-variant-numeric: tabular-nums; }
+.bw-names { display: flex; flex-wrap: wrap; gap: 8px; }
+.bc { background: var(--surface); border: 1px solid var(--border); border-radius: 99px; padding: 5px 14px; font-size: 12px; font-weight: 500; color: var(--ink-70); }
+.bc .n { color: var(--green); font-weight: 700; font-size: 11px; margin-right: 4px; }
+
+/* ── FAQ ── */
+.faq-priority-box {
+  background: var(--green-soft); border: 1px solid var(--green-mid);
+  border-radius: var(--r-lg); padding: 32px 36px; margin-bottom: 40px;
+}
+.faq-priority-box .ey { color: var(--green); margin-bottom: 20px; display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
+.faq-qs { display: flex; flex-direction: column; gap: 18px; }
+.faq-q h4 { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+.faq-q p { font-size: 13px; color: var(--ink-70); line-height: 1.7; }
+
+.faq-acc { display: flex; flex-direction: column; gap: 2px; }
+details {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); overflow: hidden;
+}
+details + details { border-top: none; border-radius: 0; }
+details:first-child { border-radius: var(--r) var(--r) 0 0; }
+details:last-child { border-radius: 0 0 var(--r) var(--r); border-top: none; }
+summary {
+  padding: 18px 22px; font-size: 14px; font-weight: 600; color: var(--ink);
+  cursor: pointer; list-style: none;
+  display: flex; justify-content: space-between; align-items: center;
+}
+summary::after { content:"+"; font-size: 18px; color: var(--ink-40); flex-shrink: 0; margin-left: 12px; }
+details[open] summary::after { content:"−"; }
+summary::-webkit-details-marker { display: none; }
+.faq-ans { padding: 0 22px 18px; font-size: 14px; color: var(--ink-70); line-height: 1.75; }
+
+/* ── FINAL CTA ── */
+.final-inner { text-align: center; max-width: 680px; margin: 0 auto; }
+.final-inner h2 { font-size: clamp(32px,4.5vw,52px); color: #fff; margin-bottom: 18px; }
+.final-inner p { font-size: 18px; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 36px; }
+.final-counter-num { font-family: 'DM Serif Display', serif; font-size: 54px; color: #fff; line-height: 1; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+.final-counter-label { font-size: 13px; color: rgba(255,255,255,0.4); margin-bottom: 36px; }
+.btn-final {
+  display: inline-block; background: #fff; color: var(--ink);
+  border: none; border-radius: 99px;
+  font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 700;
+  padding: 20px 48px; cursor: pointer; text-decoration: none;
+  transition: background .2s, transform .15s;
+}
+.btn-final:hover { background: var(--green); color: #fff; transform: translateY(-2px); }
+.final-trust { font-size: 12px; color: rgba(255,255,255,0.35); margin-top: 18px; letter-spacing: 0.02em; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 48px 32px; text-align: center;
+  font-size: 12px; color: rgba(255,255,255,0.35); line-height: 1.9;
+}
+.foot-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 28px; margin-bottom: 18px; }
+.foot-nav a { color: rgba(255,255,255,0.4); text-decoration: none; transition: color .2s; }
+.foot-nav a:hover { color: rgba(255,255,255,0.75); }
+.foot-disc { max-width: 580px; margin: 12px auto 0; color: rgba(255,255,255,0.22); font-size: 11px; line-height: 1.7; }
+
+/* ── divider ── */
+.divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+</style>
+</head>
+<body>
+
+<!-- CAMPAIGN BANNER -->
+<div class="banner">
+  <strong>Founder's Edition is live.</strong> 500 units. Campaign closes
+  <span class="banner-cd" id="countdown">—</span>
+  or when all 500 are claimed — whichever comes first.
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">Hoom<span>.</span></a>
+    <div class="nav-pill">
+      <div class="nav-pulse"></div>
+      <span><span class="nav-pill-num" id="c-nav">247</span> of 500 Founder spots claimed</span>
+    </div>
+    <div class="nav-links">
+      <a href="#how-it-works">How it works</a>
+      <a href="#about">About</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="#reserve" class="btn-nav">Claim Founder Spot</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+
+  <!-- HERO IMAGE — replace src with the hoom.one product image or a local file -->
+  <div class="hero-img-wrap">
+    <img
+      src="../raw/hero-image.jpg"
+      alt="Hoom One device"
+      id="hero-img"
+    >
+    <!--
+      To use the image directly from hoom.one:
+        src="https://hoom.one/images/hero.jpg"  (confirm actual filename with Jordan)
+      Or drop a local file:
+        src="../raw/hero-image.jpg"
+      Until set, the dark gradient overlay displays cleanly over a solid dark bg.
+    -->
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-grid">
+    <!-- Copy -->
+    <div>
+      <div class="hero-tag rv">
+        <div class="nav-pulse"></div>
+        Founder's Edition: 500 Units Only
+      </div>
+      <h1 class="rv d1">Your home has secrets your air monitor will <em>never</em> find.</h1>
+      <p class="hero-sub rv d2">Hoom identifies the exact species of mold, allergen, pathogen, or pest in your air — using the same genetic testing technology used in hospitals and pharmaceutical labs. Species-level answers. Delivered in 48 hours.</p>
+
+      <!-- Progress -->
+      <div class="hero-progress rv d3">
+        <div class="progress-labels">
+          <span>Founder spots claimed</span>
+          <strong><span id="c-hero">247</span> / 500</strong>
+        </div>
+        <div class="track"><div class="fill" id="prog-fill"></div></div>
+        <div class="progress-note">Campaign closes July 15, 2026 or at 500 — whichever comes first</div>
+      </div>
+
+      <!-- Chips -->
+      <div class="chips rv d4">
+        <span class="chip">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+          Free to reserve
+        </span>
+        <span class="chip">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          No credit card
+        </span>
+        <span class="chip">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12l9-9 9 9M5 10v9a1 1 0 001 1h4v-5h4v5h4a1 1 0 001-1v-9"/></svg>
+          Fully refundable
+        </span>
+        <span class="chip">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          5x cheaper than one inspection
+        </span>
+      </div>
+    </div>
+
+    <!-- Form card -->
+    <div id="reserve">
+      <div class="form-card">
+        <div id="form-state">
+          <h3>Claim Your Founder Spot</h3>
+          <p class="form-card-sub">Free to reserve. Lock Founder pricing before the campaign closes July 15.</p>
+
+          <div class="field">
+            <label>First name</label>
+            <input type="text" id="f-name" placeholder="Jordan" autocomplete="given-name">
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input type="email" id="f-email" placeholder="you@email.com" autocomplete="email">
+          </div>
+          <div class="field">
+            <label>Mobile <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--ink-40)">(optional)</span></label>
+            <input type="tel" id="f-phone" placeholder="+1 (555) 000-0000" autocomplete="tel">
+          </div>
+
+          <!-- SMS benefit -->
+          <div class="sms-callout">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" style="flex-shrink:0;margin-top:1px"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            <div class="sms-callout-text">
+              <strong>Why add your number?</strong>
+              You'll get a text the exact hour Founder pricing opens — no refreshing, no missing the window. SMS subscribers consistently claim spots 2&ndash;3x faster than email-only reservers.
+            </div>
+          </div>
+
+          <span class="tier-label">How would you like to commit?</span>
+          <div class="tiers">
+            <label class="tier sel" onclick="selTier(this)">
+              <input type="radio" name="tier" value="free" checked>
+              <div class="tier-body">
+                <div class="tier-name">Free Reserve</div>
+                <div class="tier-desc">Hold your spot. No card. First access + locked Founder price on launch day.</div>
+              </div>
+              <div class="tier-price">Free</div>
+            </label>
+            <label class="tier" onclick="selTier(this)">
+              <input type="radio" name="tier" value="deposit">
+              <div class="tier-body">
+                <div class="tier-name">Founder Deposit</div>
+                <div class="tier-desc">$35 refundable hold. Guaranteed one of 500 units + bonus cartridge.</div>
+                <div class="tier-sc">253 of 500 remaining</div>
+              </div>
+              <div class="tier-price">$35</div>
+            </label>
+          </div>
+
+          <button class="btn-primary" onclick="submitForm()">Claim My Founder Spot &rarr;</button>
+
+          <div class="trust-row">
+            <span class="trust-item">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              Secure
+            </span>
+            <span class="trust-item">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+              No spam
+            </span>
+            <span class="trust-item">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+              Cancel anytime
+            </span>
+          </div>
+        </div>
+
+        <!-- Success -->
+        <div class="success-state" id="success-state">
+          <div class="founder-num" id="f-num">#248</div>
+          <div class="founder-label">You are Founder</div>
+          <p class="success-msg">Your spot is locked. You will be among the first to access Founder pricing when the campaign opens.</p>
+          <div class="success-sms" id="sms-ok">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" style="margin-right:6px;vertical-align:-2px"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            We'll text you the hour Founder pricing opens. Check your messages to confirm.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track" id="ticker">
+    <div class="t-item"><div class="t-dot"></div><strong>Sarah M.</strong>&nbsp;Austin, TX&nbsp;<span class="t-time">just reserved</span></div>
+    <div class="t-item"><div class="t-dot"></div><strong>James K.</strong>&nbsp;Chicago, IL&nbsp;<span class="t-time">4 min ago</span></div>
+    <div class="t-item"><div class="t-dot"></div><strong>Priya R.</strong>&nbsp;Seattle, WA&nbsp;<span class="t-time">11 min ago</span></div>
+    <div class="t-item"><div class="t-dot"></div><strong>Marcus L.</strong>&nbsp;Miami, FL&nbsp;<span class="t-time">18 min ago</span></div>
+    <div class="t-item"><div class="t-dot"></div><strong>Elena T.</strong>&nbsp;Denver, CO&nbsp;<span class="t-time">26 min ago</span></div>
+    <div class="t-item"><div class="t-dot"></div><strong>Noah B.</strong>&nbsp;Boston, MA&nbsp;<span class="t-time">33 min ago</span></div>
+    <div class="t-item"><div class="t-dot"></div><strong>Diane W.</strong>&nbsp;Portland, OR&nbsp;<span class="t-time">41 min ago</span></div>
+    <div class="t-item"><div class="t-dot"></div><strong>Carlos M.</strong>&nbsp;San Diego, CA&nbsp;<span class="t-time">49 min ago</span></div>
+    <!-- dupe for seamless -->
+    <div class="t-item"><div class="t-dot"></div><strong>Sarah M.</strong>&nbsp;Austin, TX&nbsp;<span class="t-time">just reserved</span></div>
+    <div class="t-item"><div class="t-dot"></div><strong>James K.</strong>&nbsp;Chicago, IL&nbsp;<span class="t-time">4 min ago</span></div>
+    <div class="t-item"><div class="t-dot"></div><strong>Priya R.</strong>&nbsp;Seattle, WA&nbsp;<span class="t-time">11 min ago</span></div>
+    <div class="t-item"><div class="t-dot"></div><strong>Marcus L.</strong>&nbsp;Miami, FL&nbsp;<span class="t-time">18 min ago</span></div>
+    <div class="t-item"><div class="t-dot"></div><strong>Elena T.</strong>&nbsp;Denver, CO&nbsp;<span class="t-time">26 min ago</span></div>
+    <div class="t-item"><div class="t-dot"></div><strong>Noah B.</strong>&nbsp;Boston, MA&nbsp;<span class="t-time">33 min ago</span></div>
+    <div class="t-item"><div class="t-dot"></div><strong>Diane W.</strong>&nbsp;Portland, OR&nbsp;<span class="t-time">41 min ago</span></div>
+    <div class="t-item"><div class="t-dot"></div><strong>Carlos M.</strong>&nbsp;San Diego, CA&nbsp;<span class="t-time">49 min ago</span></div>
+  </div>
+</div>
+
+<!-- VSL -->
+<section class="vsl-section">
+  <div class="vsl-wrap">
+    <span class="eyebrow dim tc rv" style="color:rgba(45,122,79,0.7)">Watch First</span>
+    <h2 class="tc rv d1" style="font-size:clamp(28px,3.8vw,44px);color:#fff;margin-bottom:48px">Why Jordan built Hoom. <em>In his own words.</em></h2>
+
+    <div class="vsl-player rv d2" id="vsl-container">
+
+      <!-- VSL video — swap src for real file or embed iframe -->
+      <video id="vsl-video" style="display:none" controls>
+        <!--
+          <source src="../raw/hoom-vsl.mp4" type="video/mp4">
+          Or replace this entire block with an iframe embed:
+          <iframe src="https://www.youtube.com/embed/VIDEO_ID?autoplay=1"
+            frameborder="0" allow="autoplay; encrypted-media" allowfullscreen
+            style="position:absolute;inset:0;width:100%;height:100%;border:none;">
+          </iframe>
+        -->
+      </video>
+
+      <!-- Poster / play state — hidden once video plays -->
+      <div class="vsl-poster" id="vsl-poster">
+        <div class="vsl-poster-inner">
+          <span class="vsl-poster-label">Hoom — Founder's Story</span>
+          <button class="vsl-play-btn" onclick="playVSL()" aria-label="Play video">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><polygon points="5,3 19,12 5,21"/></svg>
+          </button>
+          <div class="vsl-poster-title">From 40 years of professional mold testing to a device for every home.</div>
+          <div class="vsl-poster-sub">Jordan Gruber, Founder &middot; ~8 min</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="vsl-meta rv d3">
+      <div>
+        <div class="vsl-meta-title">The Hoom Story</div>
+        <div class="vsl-meta-sub">Jordan Gruber, Founder &amp; CEO &middot; Fast Mold Testing &rarr; Hoom</div>
+      </div>
+      <a href="#reserve" class="vsl-cta-link">
+        Claim Founder Spot
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section s-white">
+  <div class="wrap">
+    <div class="stats-bar rv">
+      <div class="stat-cell">
+        <div class="stat-num">50%</div>
+        <div class="stat-label">of US homes have hidden mold problems — most are invisible to the eye</div>
+        <div class="stat-src">Source: EPA Indoor Air Quality Report</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">1 in 5</div>
+        <div class="stat-label">people suffer from indoor allergens — dust mites, pet dander, mold spores</div>
+        <div class="stat-src">Source: ACAAI Allergy Statistics</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">90%</div>
+        <div class="stat-label">of your time is spent breathing indoor air. Most of it has never been tested.</div>
+        <div class="stat-src">Source: EPA Total Exposure Assessment</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section s-cream">
+  <div class="wrap">
+    <span class="eyebrow tc rv">The Gap Nobody Talks About</span>
+    <h2 class="tc rv d1" style="font-size:clamp(28px,3.8vw,46px);max-width:620px;margin:0 auto">Every option left you guessing. <em>Until now.</em></h2>
+    <div class="problem-grid rv d2">
+      <div class="p-card">
+        <div class="p-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b83232" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <h4>Standard Air Monitors</h4>
+        <p>Measure particles, CO&sub2;, humidity. Tell you <em>something</em> is elevated. Cannot identify the organism, its origin, or whether it is dangerous to your family.</p>
+        <span class="p-tag">Counts particles only</span>
+      </div>
+      <div class="p-card">
+        <div class="p-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b83232" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <h4>Professional Inspection</h4>
+        <p>One visit, $400–800, 1–2 week turnaround. Accurate — but a single snapshot in time. No ongoing monitoring. Financially out of reach for most families.</p>
+        <span class="p-tag">One visit. No monitoring.</span>
+      </div>
+      <div class="p-card">
+        <div class="p-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b83232" stroke-width="1.8"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+        </div>
+        <h4>DIY Test Kits</h4>
+        <p>Surface swabs only. Cannot detect airborne organisms. Ambient contamination skews results. Not ERMI-compliant. Labs have flagged them as unreliable for actionable decisions.</p>
+        <span class="p-tag">Surface only. Unreliable.</span>
+      </div>
+    </div>
+    <div class="problem-bridge rv d3">
+      <p>Hoom is the first device that <strong>continuously monitors your air</strong> and delivers <strong>species-level biological identification</strong> — the same lab technology your environmental scientist uses, running in your home year-round for less than the price of one inspection.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section s-white" id="how-it-works">
+  <div class="wrap">
+    <span class="eyebrow tc rv">How It Works</span>
+    <h2 class="tc rv d1" style="font-size:clamp(28px,3.8vw,46px)">From invisible to identified <em>in 48 hours.</em></h2>
+    <div class="steps">
+      <div class="step rv d1">
+        <div class="step-num-badge">1</div>
+        <h4>Monitor</h4>
+        <p>Hoom continuously measures PM2.5, PM10, VOCs, CO&sub2;, CO, temperature, and humidity in real-time via Wi-Fi. The passive air sampler starts collecting immediately via a swappable cartridge.</p>
+      </div>
+      <div class="step rv d2">
+        <div class="step-num-badge">2</div>
+        <h4>Sample</h4>
+        <p>Over 7–30 days Hoom captures a comprehensive air sample. When ready, remove the cartridge and drop it in the prepaid mailer — straight to our CLIA-certified laboratory partner.</p>
+      </div>
+      <div class="step rv d3">
+        <div class="step-num-badge">3</div>
+        <h4>Analyze</h4>
+        <p>Our lab uses qPCR and microscopy — the gold standard in pharmaceutical and hospital settings — to identify exactly what was in your air, down to the species. Results in the Hoom app in 48 hours.</p>
+      </div>
+    </div>
+
+    <!-- Prototype + App mockup -->
+    <div class="prototype-wrap rv d2">
+      <div class="prototype-placeholder">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span>Hoom One prototype<br><span style="font-size:11px;color:var(--ink-40)">Add device photo here<br>Jordan can drop image in</span></span>
+      </div>
+      <div class="app-mockup">
+        <div class="app-header">
+          <div class="app-title">Lab Report: Master Bedroom</div>
+          <div class="app-subtitle">14-day sample &middot; Analyzed June 3, 2026</div>
+        </div>
+        <div class="result-row"><span class="result-label">Stachybotrys chartarum</span><span class="badge badge-alert">Detected</span></div>
+        <div class="result-row"><span class="result-label">Aspergillus fumigatus</span><span class="badge badge-warn">Trace</span></div>
+        <div class="result-row"><span class="result-label">Dust mite allergen (Der p1)</span><span class="badge badge-alert">Elevated</span></div>
+        <div class="result-row"><span class="result-label">Cladosporium herbarum</span><span class="badge badge-ok">Within range</span></div>
+        <div class="result-row"><span class="result-label">Rodent DNA (Mus musculus)</span><span class="badge badge-ok">Not detected</span></div>
+        <div class="app-action"><strong>Action required:</strong> Stachybotrys above threshold. Likely source: wall cavity or HVAC duct. 3 vetted remediation contractors in your area — tap to connect.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="section s-tinted">
+  <div class="wrap">
+    <span class="eyebrow tc rv">The Science</span>
+    <h2 class="tc rv d1" style="font-size:clamp(28px,3.8vw,46px)">Trusted where contamination <em>is not an option.</em></h2>
+    <p class="tc rv d2" style="color:var(--ink-70);max-width:560px;margin:16px auto 0;font-size:15px">qPCR has been the gold standard in pharmaceutical manufacturing, hospital infection control, food safety, and water treatment for decades. Hoom brings it to the one place left out: your home.</p>
+    <div class="compare-scroll rv d2">
+      <table class="ctable">
+        <thead>
+          <tr>
+            <th style="text-align:left">Capability</th>
+            <th>Air Monitor</th>
+            <th>DIY Kit</th>
+            <th>Inspection</th>
+            <th class="hoom-head">Hoom One</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Real-time air quality</td><td><svg class="ic-yes" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></td><td><svg class="ic-no" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></td><td><svg class="ic-no" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></td><td class="hoom-col"><svg class="ic-yes" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></td></tr>
+          <tr><td>Continuous monitoring</td><td><svg class="ic-yes" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></td><td><svg class="ic-no" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></td><td><svg class="ic-no" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></td><td class="hoom-col"><svg class="ic-yes" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></td></tr>
+          <tr><td>Mold detection (airborne)</td><td><svg class="ic-no" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></td><td><span class="ic-partial">Surface only</span></td><td><svg class="ic-yes" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></td><td class="hoom-col"><svg class="ic-yes" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></td></tr>
+          <tr><td>Species-level ID</td><td><svg class="ic-no" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></td><td><svg class="ic-no" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></td><td><svg class="ic-yes" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></td><td class="hoom-col"><svg class="ic-yes" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></td></tr>
+          <tr><td>Allergen + pest DNA</td><td><svg class="ic-no" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></td><td><svg class="ic-no" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></td><td><svg class="ic-no" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></td><td class="hoom-col"><svg class="ic-yes" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></td></tr>
+          <tr><td>Actionable next steps</td><td><svg class="ic-no" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></td><td><svg class="ic-no" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></td><td><span class="ic-partial">Report only</span></td><td class="hoom-col"><svg class="ic-yes" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></td></tr>
+          <tr><td>Typical cost</td><td style="color:var(--ink-70)">$150 – $400</td><td style="color:var(--ink-70)">$30 – $80</td><td style="color:var(--ink-70)">$400 – $800 / visit</td><td class="hoom-col" style="color:var(--green);font-weight:600">$250 + $120/test</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- EMAIL + SMS JOURNEY -->
+<section class="section s-white">
+  <div class="wrap">
+    <span class="eyebrow tc rv">What Happens After You Reserve</span>
+    <h2 class="tc rv d1" style="font-size:clamp(28px,3.8vw,46px)">You stay informed. <em>Every step.</em></h2>
+    <p class="tc rv d2" style="color:var(--ink-70);max-width:520px;margin:16px auto 0;font-size:15px">Here is exactly what you receive, and when, from the moment you claim your spot to the day your device ships.</p>
+    <div class="journey rv d2">
+      <div class="journey-step">
+        <span class="journey-num">01</span>
+        <div class="journey-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <h4>Confirmation Email</h4>
+        <p>Immediate. Your spot is locked. Founder number assigned. Campaign timeline and pricing details included.</p>
+        <span class="journey-channel">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Email
+        </span>
+      </div>
+      <div class="journey-step">
+        <span class="journey-num">02</span>
+        <div class="journey-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h4>Build-in-Public Updates</h4>
+        <p>Monthly. Lab partnership, device progress, app previews, milestones. You follow the build as an insider — not a customer waiting in the dark.</p>
+        <span class="journey-channel">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Email
+        </span>
+      </div>
+      <div class="journey-step">
+        <span class="journey-num">03</span>
+        <div class="journey-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <h4>Launch-Hour Text</h4>
+        <p>The moment Founder pricing opens, you get a text. Not an email you might miss — a direct message so you can claim your spot before the 500 are gone.</p>
+        <span class="journey-channel">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          SMS
+        </span>
+      </div>
+      <div class="journey-step">
+        <span class="journey-num">04</span>
+        <div class="journey-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h4>Shipping Notification</h4>
+        <p>When your Hoom One ships — late 2026 — you'll receive tracking via both email and SMS. Deposit Founders ship first by number.</p>
+        <span class="journey-channel">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Email + SMS
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / FOUNDER -->
+<section class="section s-tinted" id="about">
+  <div class="wrap">
+    <span class="eyebrow tc rv">About</span>
+    <h2 class="tc rv d1" style="font-size:clamp(28px,3.8vw,46px)">Built by the people who have been doing this <em>for 40 years.</em></h2>
+
+    <div class="about-grid rv d2">
+      <div class="founder-photo">
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Jordan Gruber<br><span style="font-size:11px;color:var(--ink-40)">Add photo here</span></span>
+      </div>
+      <div class="founder-copy">
+        <h2>Jordan Gruber, <em>Founder</em></h2>
+        <p>For four decades, Jordan and the Fast Mold Testing team have been the professionals you call when something is wrong — testing schools, hospitals, commercial buildings, and private homes across the country. In more than half of them, they found biological threats the owners had no idea were there.</p>
+        <p>The problem was never the science. The science existed. The problem was access. A professional qPCR test cost hundreds of dollars, required a site visit, and delivered a single snapshot in time. Most families could not afford it. And even those who could only knew what their home looked like on the day of the test.</p>
+        <p>Hoom is Jordan's answer to that. The same testing methodology — now continuous, consumer-accessible, and priced at less than one professional inspection.</p>
+        <div style="margin-top:28px">
+          <div class="founder-name">Jordan Gruber</div>
+          <div class="founder-title">Founder &amp; CEO, Hoom / Fast Mold Testing</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fmt-strip rv d3">
+      <div class="fmt-name">Fast Mold<span> Testing</span></div>
+      <div class="fmt-stats">
+        <div class="fmt-s"><div class="fmt-s-num">10,000+</div><div class="fmt-s-label">Homes tested professionally</div></div>
+        <div class="fmt-s"><div class="fmt-s-num">40 yrs</div><div class="fmt-s-label">Industry experience</div></div>
+        <div class="fmt-s"><div class="fmt-s-num">4.9</div><div class="fmt-s-label">Customer rating</div></div>
+      </div>
+      <p style="flex:1;font-size:13px;color:var(--ink-70);line-height:1.65;min-width:200px">The same team, methodology, and lab network that has served hospitals, schools, and homeowners professionally for four decades — now in a device anyone can place on their nightstand.</p>
+    </div>
+
+    <!-- Team -->
+    <div class="team-grid rv d3">
+      <div class="team-card">
+        <div class="team-ava">J</div>
+        <div class="team-name">Jordan Gruber</div>
+        <div class="team-role">Founder &amp; CEO</div>
+        <p class="team-bio">40+ years occupational hygiene and environmental science. Personally oversaw thousands of professional assessments. Founded Fast Mold Testing to make lab-grade testing accessible.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-ava">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="team-name">[Co-Founder]</div>
+        <div class="team-role">Co-Founder &amp; CTO</div>
+        <p class="team-bio">Former engineering lead at Amazon / Meta. Built systems processing millions of data points daily. Now applying that infrastructure to the problem that actually matters.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-ava">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+        </div>
+        <div class="team-name">Lab Partners</div>
+        <div class="team-role">CLIA-Certified</div>
+        <p class="team-bio">Our laboratory partners operate under the same accreditation standards used in clinical diagnostics and pharmaceutical quality control. qPCR confirmed by microscopy on every sample.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section s-white">
+  <div class="wrap">
+    <span class="eyebrow tc rv">Real Findings. Real Homes.</span>
+    <h2 class="tc rv d1" style="font-size:clamp(28px,3.8vw,46px)">What we find when we test. <em>Every time.</em></h2>
+    <div class="tintro rv d2">
+      <p>These results are from our professional testing practice: the same methodology, lab network, and interpretation framework behind every Hoom report. Every home below looked normal from the outside.</p>
+    </div>
+    <div class="tcard-grid rv d2">
+      <div class="tcard">
+        <div class="tcard-finding">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Stachybotrys detected
+        </div>
+        <p class="tcard-text">"We tested after a slow leak under the bathroom. Zero visible mold. The lab came back with black mold spores three times above the safe threshold in the bedroom — two rooms away. The kids' coughs stopped within six weeks of remediation."</p>
+        <div class="tcard-attr">
+          <div class="tcard-init">JM</div>
+          <div>
+            <div class="tcard-name">Jennifer M.</div>
+            <div class="tcard-sub">3 kids &middot; Houston, TX</div>
+            <div class="tcard-src">Via Fast Mold Testing professional service</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-finding">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Aspergillus &amp; dust mite
+        </div>
+        <p class="tcard-text">"Two years treating my daughter's asthma. New bedding, air purifiers, allergy panels — nothing worked. The test showed Aspergillus fumigatus elevated in every room. It was the HVAC. One remediation later, she was off her inhaler."</p>
+        <div class="tcard-attr">
+          <div class="tcard-init">TC</div>
+          <div>
+            <div class="tcard-name">Thomas C.</div>
+            <div class="tcard-sub">New homeowner &middot; Atlanta, GA</div>
+            <div class="tcard-src">Via Fast Mold Testing professional service</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-finding">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Rodent DNA detected
+        </div>
+        <p class="tcard-text">"We thought it was seasonal allergies. We had no idea there was a mouse entry point behind the drywall. The test found murine DNA throughout the ground floor. Fixed, sealed, done. No more 'allergies.'"</p>
+        <div class="tcard-attr">
+          <div class="tcard-init">SP</div>
+          <div>
+            <div class="tcard-name">Sandra P.</div>
+            <div class="tcard-sub">Homeowner &middot; Chicago, IL</div>
+            <div class="tcard-src">Via Fast Mold Testing professional service</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIER STACK -->
+<section class="section s-tinted" id="pricing">
+  <div class="wrap">
+    <span class="eyebrow tc rv">Founder's Edition: 500 Units</span>
+    <h2 class="tc rv d1" style="font-size:clamp(28px,3.8vw,46px)">Lock in Founder pricing before the campaign closes.</h2>
+    <p class="tc rv d2" style="color:var(--ink-70);max-width:520px;margin:12px auto 0;font-size:15px">After July 15 — or when all 500 are claimed — Founder pricing closes permanently. Regular retail pricing will be higher.</p>
+
+    <div class="tier-stack rv d2">
+      <!-- Tier 0 -->
+      <div class="tc-card">
+        <div class="tc-name">Reserve</div>
+        <div class="tc-price">Free <sub>no card required</sub></div>
+        <div class="tc-sc">Unlimited spots</div>
+        <ul class="perks">
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>First access when Founder pricing opens</li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Locked Founder price guaranteed</li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Email + SMS launch-hour notification</li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Monthly build-in-public updates</li>
+        </ul>
+        <a href="#reserve" class="btn-tier outline">Reserve My Spot</a>
+        <div class="tc-refund">Free. No commitment.</div>
+      </div>
+
+      <!-- Tier 1 — Featured -->
+      <div class="tc-card featured">
+        <div class="tc-badge">Most Popular</div>
+        <div class="tc-name">Founder Deposit</div>
+        <div class="tc-price">$35 <sub>applied to order</sub></div>
+        <div class="tc-sc">253 of 500 remaining</div>
+        <ul class="perks">
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Guaranteed one of 500 units</li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Founder pricing locked permanently</li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Priority shipping ahead of free reservers</li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Founder #___ on the backer wall</li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Bonus: extra sampling cartridge ($120 value)</li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Fully refundable until we ship</li>
+        </ul>
+        <a href="#reserve" class="btn-tier">Claim Founder Deposit</a>
+        <div class="tc-refund">Fully refundable anytime before shipping.</div>
+      </div>
+
+      <!-- Tier 2 -->
+      <div class="tc-card">
+        <div class="tc-name">Full Pre-Pay</div>
+        <div class="tc-price">$250 <sub>deepest discount</sub></div>
+        <div class="tc-sc">First 100 only. 61 left.</div>
+        <ul class="perks">
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Lowest price ever — full Founder discount</li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>First to ship — ahead of all other tiers</li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Two lab tests included in Year 1</li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Lowest Founder numbers available</li>
+          <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>1-year app subscription included</li>
+        </ul>
+        <a href="#reserve" class="btn-tier outline">Pre-Pay &amp; Save Most</a>
+        <div class="tc-refund">Full refund if we don't ship by Dec 2026.</div>
+      </div>
+    </div>
+
+    <!-- Pricing clarity -->
+    <div class="pricing-table-wrap rv d3">
+      <table>
+        <thead><tr><th>What you get</th><th>Year 1 (Founder)</th><th>Year 2+</th></tr></thead>
+        <tbody>
+          <tr><td>Hoom One device</td><td class="hl">$250 Founder price</td><td style="color:var(--ink-40)">—</td></tr>
+          <tr><td>Lab tests included</td><td class="hl">2 tests</td><td style="color:var(--ink-40)">—</td></tr>
+          <tr><td>Annual lab plan (optional)</td><td style="color:var(--ink-40)">—</td><td>$240 / yr (2 tests)</td></tr>
+          <tr><td>Pay-per-test</td><td style="color:var(--ink-40)">—</td><td>$120 / test</td></tr>
+          <tr><td>App + real-time monitoring</td><td class="hl">Included</td><td>Included</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="value-note rv d3">
+      <strong>The comparison:</strong> One professional mold inspection costs $400–800 and gives you a single-day snapshot. Hoom delivers continuous real-time monitoring plus two species-level lab analyses per year — for less than the price of one inspection. And it keeps running.
+    </div>
+  </div>
+</section>
+
+<!-- STRETCH GOALS -->
+<section class="section s-white">
+  <div class="wrap">
+    <span class="eyebrow tc rv">Stretch Goals</span>
+    <h2 class="tc rv d1" style="font-size:clamp(28px,3.8vw,46px)">The more Founders we reach, <em>the more we unlock.</em></h2>
+    <p class="tc rv d2" style="color:var(--ink-70);max-width:500px;margin:14px auto 0;font-size:15px">Every milestone unlocks an additional benefit for every Founder automatically — no action needed.</p>
+    <div class="stretch-grid rv d2">
+      <div class="sg-card done">
+        <div class="sg-thresh done">100 Founders: Unlocked</div>
+        <div class="sg-reward">Extra Sampling Cartridge</div>
+        <p class="sg-desc">Every Founder receives a second cartridge — run two rooms simultaneously or save for a seasonal retest.</p>
+        <span class="sg-status unlocked">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+          Unlocked
+        </span>
+      </div>
+      <div class="sg-card">
+        <div class="sg-thresh">250 Founders</div>
+        <div class="sg-reward">Third Lab Analysis, Free</div>
+        <p class="sg-desc">A third lab test added to every Founder order — test a third room or retest after remediation at no cost.</p>
+        <span class="sg-status locked">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          <span id="c-stretch">247</span> / 250
+        </span>
+      </div>
+      <div class="sg-card dim">
+        <div class="sg-thresh">400 Founders</div>
+        <div class="sg-reward">Community Air Quality Map</div>
+        <p class="sg-desc">Opt-in anonymized data from all Founders creates the first neighborhood-level biological air quality map in the US.</p>
+        <span class="sg-status locked">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          247 / 400
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BACKER WALL -->
+<section class="section s-tinted">
+  <div class="wrap">
+    <div class="backer-wall rv">
+      <div class="bw-header">
+        <div class="bw-title">Founder Wall</div>
+        <div class="bw-pill"><span id="c-wall">247</span> of 500</div>
+      </div>
+      <div class="bw-names">
+        <span class="bc"><span class="n">#1</span>Michael R.</span>
+        <span class="bc"><span class="n">#2</span>Sarah J.</span>
+        <span class="bc"><span class="n">#3</span>David L.</span>
+        <span class="bc"><span class="n">#4</span>Amanda K.</span>
+        <span class="bc"><span class="n">#5</span>Carlos M.</span>
+        <span class="bc"><span class="n">#6</span>Priya S.</span>
+        <span class="bc"><span class="n">#7</span>James W.</span>
+        <span class="bc"><span class="n">#8</span>Elena T.</span>
+        <span class="bc"><span class="n">#9</span>Noah B.</span>
+        <span class="bc"><span class="n">#10</span>Diane F.</span>
+        <span class="bc"><span class="n">#11</span>Thomas C.</span>
+        <span class="bc"><span class="n">#12</span>Jennifer M.</span>
+        <span class="bc"><span class="n">#13</span>Sandra P.</span>
+        <span class="bc"><span class="n">#14</span>Marcus A.</span>
+        <span class="bc"><span class="n">#15</span>Rachel H.</span>
+        <span class="bc" style="background:var(--green-soft);border-color:var(--green-mid);color:var(--ink-70)">+ 232 more Founders</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section s-white" id="faq">
+  <div class="wrap mid">
+    <span class="eyebrow tc rv">Questions</span>
+    <h2 class="tc rv d1" style="font-size:clamp(28px,3.8vw,46px)">Everything you need to know.</h2>
+
+    <div class="faq-priority-box rv d2">
+      <span class="ey">The two questions we get most</span>
+      <div class="faq-qs">
+        <div class="faq-q">
+          <h4>Shipping is late 2026 — why commit now?</h4>
+          <p>Reserving costs nothing and is fully refundable at any point before we ship. You are not paying for the device now — you are locking your Founder price, which closes permanently at 500 units or July 15. The only risk in waiting is losing the price.</p>
+        </div>
+        <div class="faq-q">
+          <h4>Is this actually cheaper than the alternatives?</h4>
+          <p>One professional inspection averages $400–800 for a single-day snapshot. Hoom is $250 with continuous monitoring and two lab analyses per year included. Year 1 total cost is less than most single inspections. Year 2+ is $240 for two tests — still less than one professional visit.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-acc rv d2">
+      <details>
+        <summary>What exactly does Hoom detect?</summary>
+        <div class="faq-ans">Real-time: PM2.5, PM10, VOCs, CO&sub2;, CO, temperature, humidity. Lab analysis per cartridge: mold species via qPCR, allergens including dust mites and pet dander, airborne pathogens, and pest DNA. Species-level identification — not just "mold present."</div>
+      </details>
+      <details>
+        <summary>How does the subscription work?</summary>
+        <div class="faq-ans">The Founder's Edition includes two lab tests in Year 1 — no subscription required to start. From Year 2, purchase tests individually at $120 each or subscribe at $240/year for two tests. There is no mandatory recurring charge. The device continues to provide real-time monitoring data with no additional fees.</div>
+      </details>
+      <details>
+        <summary>Is the deposit refundable?</summary>
+        <div class="faq-ans">Yes, fully. The Founder Deposit ($35) is 100% refundable at any point before we ship. Cancel from your account page and we process it same day. For Full Pre-Pay orders, you receive a complete refund if we do not ship by December 2026. Your card is not charged for the device balance until two weeks before shipping.</div>
+      </details>
+      <details>
+        <summary>How accurate is the lab analysis?</summary>
+        <div class="faq-ans">Our lab partners use qPCR (quantitative polymerase chain reaction) — the same methodology used in clinical diagnostics, pharmaceutical manufacturing, and food safety testing. Results are confirmed by microscopy. Our lab network is CLIA-certified. This is identical to the process used in professional environmental assessments costing $400–800+.</div>
+      </details>
+      <details>
+        <summary>When does Hoom ship?</summary>
+        <div class="faq-ans">Founder's Edition shipping begins late 2026. Full Pre-Pay orders ship first, followed by Founder Deposit orders in numerical order, then Free Reserve. Monthly build-in-public updates keep every Founder informed throughout — no silent waits.</div>
+      </details>
+      <details>
+        <summary>What is the connection to Fast Mold Testing?</summary>
+        <div class="faq-ans">Hoom is founded by Jordan Gruber, who also founded Fast Mold Testing — a professional environmental testing company with 40+ years of experience. The lab methodology, science, and interpretation framework behind Hoom's reports come directly from that professional practice, now made available as a consumer product.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="section s-dark">
+  <div class="wrap">
+    <div class="final-inner rv">
+      <span class="eyebrow dim tc">500 Units. One Chance at Founder Pricing.</span>
+      <div class="final-counter-num" id="c-final">247</div>
+      <div class="final-counter-label">of 500 Founder spots claimed. <span id="c-rem">253</span> remaining.</div>
+      <h2>Know exactly what your family is breathing.</h2>
+      <p>Reserve today — free, no credit card, fully refundable. Founder pricing closes July 15 or at 500, whichever comes first.</p>
+      <a href="#reserve" class="btn-final">Claim My Founder Spot &rarr;</a>
+      <div class="final-trust">Free to reserve &nbsp;&middot;&nbsp; No credit card &nbsp;&middot;&nbsp; Fully refundable anytime</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-nav">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms</a>
+    <a href="#">Refund Policy</a>
+    <a href="mailto:hello@hoom.one">hello@hoom.one</a>
+    <a href="https://fastmoldtesting.com" target="_blank">Fast Mold Testing</a>
+  </div>
+  <div>&copy; 2026 Hoom Inc. All rights reserved.</div>
+  <div class="foot-disc">Pre-order for a product shipping late 2026. All deposits are fully refundable until shipping. Lab test results are for informational purposes and do not constitute medical advice. qPCR methodology provided by CLIA-certified laboratory partners.</div>
+</footer>
+
+<script>
+// ─── COUNTERS
+const BASE = 247;
+let current = BASE;
+
+function sync(n) {
+  ['c-nav','c-hero','c-wall','c-final','c-stretch'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = n;
+  });
+  const rem = document.getElementById('c-rem');
+  if (rem) rem.textContent = 500 - n;
+  const fill = document.getElementById('prog-fill');
+  if (fill) fill.style.width = (n / 500 * 100).toFixed(1) + '%';
+}
+window.addEventListener('load', () => setTimeout(() => sync(current), 300));
+
+// slow organic tick — replace with real API
+function tick() {
+  if (current < 500) {
+    setTimeout(() => { current++; sync(current); tick(); }, 55000 + Math.random() * 110000);
+  }
+}
+tick();
+
+// ─── COUNTDOWN
+function updateCountdown() {
+  const close = new Date('2026-07-15T23:59:59');
+  const diff = close - new Date();
+  if (diff <= 0) { document.getElementById('countdown').textContent = 'Campaign closed'; return; }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('countdown').textContent =
+    `${d}d ${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ─── TIER SELECT
+function selTier(el) {
+  document.querySelectorAll('.tier').forEach(t => t.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+// ─── FORM SUBMIT
+function submitForm() {
+  const name  = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  if (!name || !email) { alert('Please enter your name and email.'); return; }
+  current++;
+  sync(current);
+  document.getElementById('f-num').textContent = '#' + current;
+  document.getElementById('form-state').style.display = 'none';
+  const ss = document.getElementById('success-state');
+  ss.style.display = 'block';
+  if (phone) document.getElementById('sms-ok').style.display = 'block';
+}
+
+// ─── VSL PLAY
+function playVSL() {
+  const poster = document.getElementById('vsl-poster');
+  const video  = document.getElementById('vsl-video');
+  if (!video.src && !video.querySelector('source')) {
+    // No video file yet — show a placeholder message
+    poster.innerHTML = `
+      <div class="vsl-poster-inner">
+        <div style="color:rgba(255,255,255,0.5);font-size:14px;line-height:1.7;max-width:360px;text-align:center">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" style="margin-bottom:16px;display:block;margin-left:auto;margin-right:auto"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16" fill="rgba(255,255,255,0.3)" stroke="none"/></svg>
+          Video placeholder — drop the VSL file at<br>
+          <code style="font-size:12px;opacity:0.6">../raw/hoom-vsl.mp4</code><br>
+          or swap in a YouTube embed.
+        </div>
+      </div>`;
+    return;
+  }
+  poster.style.display = 'none';
+  video.style.display  = 'block';
+  video.play();
+}
+
+// ─── SCROLL REVEAL
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
